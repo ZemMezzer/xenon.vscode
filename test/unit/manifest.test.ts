@@ -81,6 +81,7 @@ test("extension manifest wires the production bundle and required contributions"
   const semanticScopes = manifest.contributes.semanticTokenScopes.find((entry) =>
     entry.language === "xenon")?.scopes;
   assert.deepEqual(semanticScopes, {
+    namespace: ["entity.name.namespace.xenon"],
     modifier: ["storage.modifier.declaration.xenon"],
     controlKeyword: ["storage.modifier.control.xenon"],
     declarationKeyword: ["storage.modifier.declaration.xenon"],
@@ -187,7 +188,7 @@ test("language configuration and TextMate grammar remain valid JSON with actual 
   assert.equal(controlKeywords?.name, "storage.modifier.control.xenon");
   const controlPattern = new RegExp(controlKeywords?.match ?? "(?!)");
   for (const keyword of [
-    "switch", "case", "default", "if", "else", "while", "for", "break", "continue", "return",
+    "switch", "case", "default", "if", "else", "do", "while", "for", "break", "continue", "return",
     "try", "catch", "finally", "throw"
   ])
     assert.match(keyword, controlPattern);
@@ -238,8 +239,9 @@ test("language configuration and TextMate grammar remain valid JSON with actual 
     rule => rule.name === "punctuation.definition.allocation-context.xenon");
   assert.match("@Value(Heap* provider)", new RegExp(allocationContext?.match ?? "(?!)"));
   assert.doesNotMatch("+Heap(nuint size, nuint alignment)", new RegExp(allocationContext?.match ?? "(?!)"));
-  assert.equal(genericTypes?.name, "entity.name.type.struct.xenon");
-  assert.match("List<int>", new RegExp(genericTypes?.match ?? "(?!)"));
+  const genericType = genericTypes?.patterns?.find(
+    rule => rule.beginCaptures?.["1"]?.name === "entity.name.type.struct.xenon");
+  assert.match("List<int>", new RegExp(genericType?.begin ?? "(?!)"));
 
   const contextual = grammar.repository["contextual-identifiers"]?.patterns ?? [];
   const thisRule = contextual.find((pattern) => pattern.name === "storage.modifier.expression.xenon");
