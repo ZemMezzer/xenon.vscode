@@ -19,6 +19,12 @@
       "include": "#contextual-identifiers"
     },
     {
+      "include": "#namespace-declarations"
+    },
+    {
+      "include": "#type-declarations"
+    },
+    {
       "include": "#generic-types"
     },
     {
@@ -46,6 +52,9 @@
       "include": "#lifetime-operation-keywords"
     },
     {
+      "include": "#named-types"
+    },
+    {
       "include": "#operators"
     },
     {
@@ -53,6 +62,18 @@
     }
   ],
   "repository": {
+    "namespace-declarations": {
+      "begin": "\\b(namespace)\\b",
+      "beginCaptures": {
+        "1": { "name": "storage.modifier.declaration.xenon" }
+      },
+      "end": ";|(?=[{}])",
+      "patterns": [
+        { "include": "#comments" },
+        { "name": "entity.name.namespace.xenon", "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b" },
+        { "include": "#punctuation" }
+      ]
+    },
     "comments": {
       "patterns": [
         {
@@ -174,12 +195,76 @@
       ]
     },
     "generic-types": {
-      "name": "entity.name.type.struct.xenon",
-      "match": "\\b[A-Z][A-Za-z0-9_]*(?=\\s*<)"
+      "patterns": [
+        {
+          "begin": "\\b(unique|shared|weak|storage|pin|atomic)\\s*(<)(?=[^;{}]*>)",
+          "beginCaptures": {
+            "1": { "name": "storage.modifier.type-forming.xenon" },
+            "2": { "name": "punctuation.definition.typeparameters.begin.xenon" }
+          },
+          "end": ">|(?=[;{}])",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.typeparameters.end.xenon" }
+          },
+          "patterns": [{ "include": "#type-arguments" }]
+        },
+        {
+          "begin": "\\b([A-Z][A-Za-z0-9_]*)\\s*(<)(?=[^;{}]*>)",
+          "beginCaptures": {
+            "1": { "name": "entity.name.type.struct.xenon" },
+            "2": { "name": "punctuation.definition.typeparameters.begin.xenon" }
+          },
+          "end": ">|(?=[;{}])",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.typeparameters.end.xenon" }
+          },
+          "patterns": [{ "include": "#type-arguments" }]
+        },
+        {
+          "name": "entity.name.type.struct.xenon",
+          "match": "\\b[A-Z][A-Za-z0-9_]*(?=\\s*<)"
+        }
+      ]
+    },
+    "type-arguments": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#types" },
+        { "include": "#modifiers" },
+        { "include": "#type-forming-keywords" },
+        {
+          "begin": "<",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.typeparameters.begin.xenon" }
+          },
+          "end": ">|(?=[;{}])",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.typeparameters.end.xenon" }
+          },
+          "patterns": [{ "include": "#type-arguments" }]
+        },
+        {
+          "name": "entity.name.type.xenon",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        },
+        { "include": "#operators" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "named-types": {
+      "name": "entity.name.type.xenon",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=(?:\\s*(?:[&*]|\\[[,\\s]*\\]))*\\s+[A-Za-z_][A-Za-z0-9_]*\\s*(?:[=;,(){}]|$))"
+    },
+    "type-declarations": {
+      "match": "\\b(struct|interface|template|enum|allocator)\\s+([A-Za-z_][A-Za-z0-9_]*)(?![A-Za-z0-9_]|\\s*<)",
+      "captures": {
+        "1": { "name": "storage.modifier.declaration.xenon" },
+        "2": { "name": "entity.name.type.xenon" }
+      }
     },
     "types": {
       "name": "storage.modifier.base-types.xenon",
-      "match": "\\b(?:void|bool|byte|sbyte|short|ushort|int|uint|long|ulong|float|double|nint|nuint|clong|culong)\\b"
+      "match": "\\b(?:void|bool|char|byte|sbyte|short|ushort|int|uint|long|ulong|float|double|nint|nuint|clong|culong)\\b"
     },
     "modifiers": {
       "name": "storage.modifier.declaration.xenon",
@@ -187,7 +272,7 @@
     },
     "control-keywords": {
       "name": "storage.modifier.control.xenon",
-      "match": "\\b(?:switch|case|default|if|else|while|for|break|continue|return|try|catch|finally|throw)\\b"
+      "match": "\\b(?:switch|case|default|if|else|do|while|for|break|continue|return|try|catch|finally|throw)\\b"
     },
     "declaration-keywords": {
       "patterns": [
