@@ -146,6 +146,28 @@ async function testAllocators(): Promise<void> {
   assert.ok(hover.some(item => item.contents.some(content =>
     (typeof content === "string" ? content : content.value).includes("allocator Heap"))));
   const operationHover = await waitForHover(document, positionOf(document, "@Value"));
+  assert.equal(document.languageId, "xenon");
+  const [legend, tokens] = await Promise.all([
+    vscode.commands.executeCommand<vscode.SemanticTokensLegend>("vscode.provideDocumentSemanticTokensLegend", document.uri),
+    vscode.commands.executeCommand<vscode.SemanticTokens>("vscode.provideDocumentSemanticTokens", document.uri)
+  ]);
+  assert.ok(legend && tokens, "the Xenon client must register its semantic token provider");
+  const malloc = document.positionAt(document.getText().indexOf("malloc("));
+  let tokenLine = 0, tokenColumn = 0;
+  let matched = false;
+  assert.equal(tokens.data.length % 5, 0);
+  for (let i = 0; i < tokens.data.length; i += 5) {
+    const delta = tokens.data[i]!;
+    tokenLine += delta;
+    tokenColumn = (delta === 0 ? tokenColumn : 0) + tokens.data[i + 1]!;
+    if (tokenLine !== malloc.line || tokenColumn !== malloc.character) continue;
+    assert.equal(tokens.data[i + 2], "malloc".length);
+    assert.equal(legend.tokenTypes[tokens.data[i + 3]!], "lifetimeOperation");
+    const library = legend.tokenModifiers.indexOf("defaultLibrary");
+    assert.ok(library >= 0 && (tokens.data[i + 4]! & (1 << library)) !== 0);
+    matched = true;
+  }
+  assert.ok(matched, "malloc must have a semantic token at its source position");
   assert.ok(operationHover.some(item => item.contents.some(content =>
     (typeof content === "string" ? content : content.value).includes("@Value(Heap* provider)"))));
   const providerPosition = document.positionAt(document.getText().indexOf("new(provider)") + 5);
