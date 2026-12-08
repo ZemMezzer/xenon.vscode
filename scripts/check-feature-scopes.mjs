@@ -58,6 +58,7 @@ for (const file of readdirSync(fixtures).filter(f => f.endsWith(".fixture.json")
         if (Object.hasOwn(results, key)) throw new Error("Duplicate lexical query: " + key);
         results[key] = token ? {
           text: lines[line].slice(token.startIndex, token.endIndex), scopes: token.scopes,
+          start: anchors.get(check.at) - character + token.startIndex,
         } : executionReport ? null : undefined;
         if (executionReport) queries.push({ fixture: name, id: check.id, method: "textmate", file: step.file, step: index });
       }

@@ -40,7 +40,13 @@
       "include": "#alias-declarations"
     },
     {
+      "include": "#inferred-local-declarations"
+    },
+    {
       "include": "#enum-declarations"
+    },
+    {
+      "include": "#base-type-clauses"
     },
     {
       "include": "#type-declarations"
@@ -81,6 +87,12 @@
     },
     {
       "include": "#named-types"
+    },
+    {
+      "match": "(?:(?<=[=,(])\\s*|(?<=\\breturn)\\s+)({{identifier}})(?=\\s*\\{)",
+      "captures": {
+        "1": { "name": "entity.name.type.xenon" }
+      }
     },
     {
       "include": "#operators"
@@ -338,6 +350,22 @@
       "name": "entity.name.type.xenon",
       "match": "\\b{{identifier}}(?=(?:\\s*(?:[&*]|\\[[,\\s]*\\]))*\\s+{{identifier}}\\s*(?:[=;,(){}]|$))"
     },
+    "base-type-clauses": {
+      "begin": "\\b(struct|interface)\\s+({{identifier}})\\s*(:)",
+      "beginCaptures": {
+        "1": { "name": "storage.modifier.declaration.xenon" },
+        "2": { "name": "entity.name.type.xenon" },
+        "3": { "name": "punctuation.separator.xenon" }
+      },
+      "end": "(?=\\bwhere\\b|[{};])",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#generic-types" },
+        { "include": "#types" },
+        { "name": "entity.name.type.xenon", "match": "\\b{{identifier}}\\b" },
+        { "include": "#punctuation" }
+      ]
+    },
     "type-declarations": {
       "match": "\\b({{typeIntroducers}})\\s+({{identifier}})(?!{{identifierPart}}|\\s*<)",
       "captures": {
@@ -566,6 +594,13 @@
           "name": "entity.name.alias.xenon"
         }
       }
+    },
+    "inferred-local-declarations": {
+      "begin": "\\bvar\\b(?=\\s*(?:{{identifier}}\\s*[=;]|/|$))",
+      "beginCaptures": { "0": { "name": "storage.modifier.declaration.variable.xenon" } },
+      "end": "({{identifier}})(?!{{identifierPart}})(?=\\s*(?:=|;|$))|(?=[^\\s/])",
+      "endCaptures": { "1": { "name": "variable.other.declaration.xenon" } },
+      "patterns": [{ "include": "#comments" }]
     },
     "enum-declarations": {
       "begin": "\\b(enum)\\s+({{identifier}})",

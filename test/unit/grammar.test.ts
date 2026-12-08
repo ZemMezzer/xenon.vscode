@@ -16,6 +16,20 @@ const registry = new Registry({
 });
 const grammar = registry.loadGrammar("source.xenon");
 
+test("base clauses highlight each base name and end before the body", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  const source = "struct Child : Parent, Reader { int Field; }";
+  const tokens = loaded.tokenizeLine(source).tokens;
+  const scopeAt = (offset: number) => tokens.find(t => t.startIndex <= offset && offset < t.endIndex)!.scopes;
+  for (const type of ["Child", "Parent", "Reader"]) {
+    assert.ok(scopeAt(source.indexOf(type)).includes("entity.name.type.xenon"));
+  }
+  assert.ok(!scopeAt(source.indexOf("Field")).includes("entity.name.type.xenon"));
+  const unrelated = loaded.tokenizeLine("return flag ? first : alternate;");
+  assert.ok(!unrelated.tokens.at(-2)?.scopes.includes("entity.name.type.xenon"));
+});
+
 test("allocation type names and function declarations retain distinct scopes", async () => {
   const loaded = await grammar;
   assert.ok(loaded);
@@ -135,6 +149,39 @@ test("multiline enum members, comments and following aliases retain their scopes
     const result = loaded.tokenizeLine(line, stack);
     const offset = line.indexOf(token);
     assert.ok(result.tokens.find(t => t.startIndex <= offset && offset < t.endIndex)?.scopes.includes(scope), line);
+    stack = result.ruleStack;
+  }
+});
+
+test("the type introducing positional fields is highlighted at expression sites", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  for (const [line, type] of [
+    ["var value = Measure { 3 };", true], ["return Measure { 2 };", true],
+    ["Use(Measure { 1 });", true], ["int Measure { get; }", false],
+  ] as const) {
+    const offset = line.indexOf("Measure");
+    const token = loaded.tokenizeLine(line).tokens.find(t => t.startIndex <= offset && offset < t.endIndex);
+    assert.equal(token?.scopes.includes("entity.name.type.xenon"), type, line);
+  }
+});
+
+test("inferred local names have a declaration scope at both nested bindings and not at reads", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  const declaration = "variable.other.declaration.xenon";
+  let stack = INITIAL;
+  for (const [line, marks] of [
+    ["var x = 1;", [true]],
+    ["{ var /* keep the comment */ x = true; if (x) {} }", [true, false]],
+    ["return x;", [false]],
+    ["var", []],
+    ["  x = 1;", [true]],
+  ] as const) {
+    const result = loaded.tokenizeLine(line, stack);
+    const occurrences = [...line.matchAll(/\bx\b/g)];
+    assert.deepEqual(occurrences.map(match => result.tokens.find(t =>
+      t.startIndex <= match.index! && match.index! < t.endIndex)?.scopes.includes(declaration)), [...marks], line);
     stack = result.ruleStack;
   }
 });

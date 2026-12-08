@@ -3,6 +3,9 @@ import {
   CloseAction,
   ErrorAction,
   LanguageClient,
+  Message,
+  PublishDiagnosticsNotification,
+  type PublishDiagnosticsParams,
   RevealOutputChannelOn,
   type ErrorHandler,
   type InitializeParams,
@@ -76,6 +79,12 @@ class XenonLanguageClient extends LanguageClient {
 }
 
 export class XenonLanguageClientManager implements vscode.Disposable {
+  private readonly testPublications = process.env.XENON_TEST_SCENARIO === "feature-coverage"
+    ? new Map<string, PublishDiagnosticsParams>() : undefined;
+
+  public getTestDiagnosticPublication(uri: vscode.Uri): PublishDiagnosticsParams | undefined {
+    return this.testPublications?.get(uri.toString());
+  }
   private readonly clients = new Map<string, ClientSlot>();
   private transition: Promise<void> = Promise.resolve();
   private nextClientId = 1;
@@ -230,6 +239,15 @@ export class XenonLanguageClientManager implements vscode.Disposable {
       outputChannel: this.output,
       revealOutputChannelOn: RevealOutputChannelOn.Never,
       errorHandler: this.createErrorHandler(state),
+      ...(this.testPublications && { connectionOptions: { messageStrategy: {
+        handleMessage: (message, next) => {
+          next(message);
+          if (Message.isNotification(message) && message.method === PublishDiagnosticsNotification.method) {
+            const publication = message.params as PublishDiagnosticsParams;
+            this.testPublications?.set(vscode.Uri.parse(publication.uri).toString(), publication);
+          }
+        }
+      } } }),
       middleware: this.createRoutingMiddleware(target),
       uriConverters: {
         // The current .NET Language Server expects a literal Windows drive separator.

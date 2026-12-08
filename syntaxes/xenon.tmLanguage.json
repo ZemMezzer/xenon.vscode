@@ -40,7 +40,13 @@
       "include": "#alias-declarations"
     },
     {
+      "include": "#inferred-local-declarations"
+    },
+    {
       "include": "#enum-declarations"
+    },
+    {
+      "include": "#base-type-clauses"
     },
     {
       "include": "#type-declarations"
@@ -81,6 +87,14 @@
     },
     {
       "include": "#named-types"
+    },
+    {
+      "match": "(?:(?<=[=,(])\\s*|(?<=\\breturn)\\s+)((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)(?=\\s*\\{)",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.xenon"
+        }
+      }
     },
     {
       "include": "#operators"
@@ -338,6 +352,39 @@
       "name": "entity.name.type.xenon",
       "match": "\\b(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*(?=(?:\\s*(?:[&*]|\\[[,\\s]*\\]))*\\s+(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*\\s*(?:[=;,(){}]|$))"
     },
+    "base-type-clauses": {
+      "begin": "\\b(struct|interface)\\s+((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)\\s*(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.declaration.xenon"
+        },
+        "2": {
+          "name": "entity.name.type.xenon"
+        },
+        "3": {
+          "name": "punctuation.separator.xenon"
+        }
+      },
+      "end": "(?=\\bwhere\\b|[{};])",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#generic-types"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "name": "entity.name.type.xenon",
+          "match": "\\b(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*\\b"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
     "type-declarations": {
       "match": "\\b(allocator|interface|template|struct|enum)\\s+((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)(?![\\p{L}\\p{Nd}_]|\\s*<)",
       "captures": {
@@ -566,6 +613,25 @@
           "name": "entity.name.alias.xenon"
         }
       }
+    },
+    "inferred-local-declarations": {
+      "begin": "\\bvar\\b(?=\\s*(?:(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*\\s*[=;]|/|$))",
+      "beginCaptures": {
+        "0": {
+          "name": "storage.modifier.declaration.variable.xenon"
+        }
+      },
+      "end": "((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)(?![\\p{L}\\p{Nd}_])(?=\\s*(?:=|;|$))|(?=[^\\s/])",
+      "endCaptures": {
+        "1": {
+          "name": "variable.other.declaration.xenon"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        }
+      ]
     },
     "enum-declarations": {
       "begin": "\\b(enum)\\s+((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)",

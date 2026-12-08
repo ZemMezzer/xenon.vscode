@@ -11,7 +11,7 @@ test("lexical execution report identifies the grammar, input fixture and execute
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const fixture = "\ufeff" + JSON.stringify({ files: { "main.xe": "" }, steps: [
     { file: "main.xe" },
-    { file: "main.xe", text: "/*@decl*/namespace Space;", lexical: [{ id: "declaration", at: "decl" }] },
+    { file: "main.xe", text: "// 🌒\r\n/*@decl*/namespace Space;", lexical: [{ id: "declaration", at: "decl" }] },
   ] });
   const output = join(dir, "scope.json");
   writeFileSync(join(dir, "probe.fixture.json"), fixture);
@@ -28,6 +28,7 @@ test("lexical execution report identifies the grammar, input fixture and execute
   assert.equal(raw.status, 0, raw.stderr);
   const observation = readFileSync(output, "utf8");
   assert.equal(JSON.parse(observation)["probe#declaration"].text, "namespace");
+  assert.equal(JSON.parse(observation)["probe#declaration"].start, "// 🌒\r\n".length);
   const collection = run({ XENON_FEATURE_RUN_ID: runId, XENON_FEATURE_INPUT_HASH: inputHash });
   assert.equal(collection.status, 0, collection.stderr);
   const hash = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");

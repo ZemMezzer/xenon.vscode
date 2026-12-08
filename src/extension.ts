@@ -15,6 +15,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   context.subscriptions.push(output, manager);
   registerCommands(context, manager, restarts);
+  if (process.env.XENON_TEST_SCENARIO === "feature-coverage") {
+    context.subscriptions.push(vscode.commands.registerCommand("xenon.test.getDiagnosticPublication",
+      (uri: vscode.Uri) => manager?.getTestDiagnosticPublication(uri)));
+  }
   if (process.env.XENON_TEST_SCENARIO !== undefined) {
     context.subscriptions.push(vscode.commands.registerCommand(
       TEST_TARGETS_COMMAND,
