@@ -1,0 +1,15 @@
+name: Language services
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  editor:
+    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@main
+    with:
+      compiler-ref: main
