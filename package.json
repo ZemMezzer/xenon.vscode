@@ -243,11 +243,16 @@
     "@types/node": "^22.10.2",
     "@types/vscode": "^1.96.0",
     "@vscode/test-electron": "^2.4.1",
-    "@vscode/vsce": "^3.2.2",
-    "esbuild": "^0.24.2",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.2.1"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch@^10.2.6": "^11.0.11"
+    }
   }
 }
