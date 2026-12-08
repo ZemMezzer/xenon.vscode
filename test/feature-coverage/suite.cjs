@@ -3,6 +3,7 @@ const { createHash } = require("node:crypto");
 const { readFile, writeFile } = require("node:fs/promises");
 const { join } = require("node:path");
 const vscode = require("vscode");
+const { CompletionItemKind } = require("vscode-languageserver-protocol");
 const { inlayHints, verifyHintAfterEdit } = require("./inlay-hints.cjs");
 
 const position = point => point.line + ":" + point.character;
@@ -24,6 +25,21 @@ async function outline(document) {
   return [];
 }
 
+async function completions(document, offset) {
+  const deadline = Date.now() + 20000;
+  do {
+    const list = await vscode.commands.executeCommand("vscode.executeCompletionItemProvider", document.uri,
+      document.positionAt(offset));
+    if (list?.items.length) return {
+      isIncomplete: list.isIncomplete,
+      items: list.items.map(item => ({ label: typeof item.label === "string" ? item.label : item.label.label,
+        kind: CompletionItemKind[vscode.CompletionItemKind[item.kind]], detail: item.detail })),
+    };
+    await new Promise(resolve => setTimeout(resolve, 100));
+  } while (Date.now() < deadline);
+  throw new Error("No editor completions for " + document.fileName + " at " + offset);
+}
+
 exports.run = async () => {
   const run = JSON.parse(await readFile(process.env.XENON_COVERAGE_JOURNAL, "utf8"));
   const extension = vscode.extensions.getExtension("zem.xenon");
@@ -39,6 +55,7 @@ exports.run = async () => {
     await vscode.window.showTextDocument(document);
     let observation;
     if (plan.method === "textDocument/documentSymbol") observation = await outline(document);
+    else if (plan.method === "textDocument/completion") observation = await completions(document, plan.start);
     else if (plan.method === "textDocument/inlayHint")
       observation = await inlayHints(document, plan.start, plan.end);
     else throw new Error("Unsupported editor request " + plan.method);
