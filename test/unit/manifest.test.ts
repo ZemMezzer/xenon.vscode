@@ -90,7 +90,10 @@ test("extension manifest wires the production bundle and required contributions"
     literalKeyword: ["storage.modifier.literal.xenon"],
     typeKeyword: ["storage.modifier.type-forming.xenon"],
     valueKeyword: ["storage.modifier.value-forming.xenon"],
-    lifetimeOperation: ["storage.modifier.lifetime.xenon"]
+    lifetimeOperation: ["storage.modifier.lifetime.xenon"],
+    field: ["variable.other.member.xenon"],
+    constant: ["variable.other.constant.xenon"],
+    constructor: ["entity.name.function.xenon"]
   });
   const commands = new Set(manifest.contributes.commands.map((command) => command.command));
   assert.ok(commands.has("xenon.restartLanguageServer"));
@@ -207,12 +210,13 @@ test("language configuration and TextMate grammar remain valid JSON with actual 
   const lifetimeOperations = grammar.repository["lifetime-operation-keywords"];
   assert.equal(lifetimeOperations?.name, "storage.modifier.lifetime.xenon");
   const lifetimeOperationPattern = new RegExp(lifetimeOperations?.match ?? "(?!)");
-  for (const keyword of ["malloc", "calloc", "free", "delete", "destruct", "resolve", "reject"])
-    assert.match(keyword, lifetimeOperationPattern);
+  assert.match("free", lifetimeOperationPattern);
+  for (const identifier of ["malloc", "calloc", "delete", "destruct", "resolve", "reject"])
+    assert.doesNotMatch(identifier, lifetimeOperationPattern);
   const declarationPatterns = grammar.repository["declaration-keywords"]?.patterns ?? [];
   assert.ok(declarationPatterns.every(pattern => pattern.name?.startsWith("storage.modifier.declaration.")));
   const declarationPattern = new RegExp(declarationPatterns
-    .find((pattern) => pattern.name === "storage.modifier.declaration.type.xenon")?.match ?? "(?!)");
+    .find((pattern) => pattern.name === "storage.modifier.declaration.type.xenon")?.match ?? "(?!)", "u");
   const constraintPattern = new RegExp(declarationPatterns
     .find((pattern) => pattern.name === "storage.modifier.declaration.constraint.xenon")?.match ?? "(?!)");
   assert.match("template", declarationPattern);
@@ -241,7 +245,7 @@ test("language configuration and TextMate grammar remain valid JSON with actual 
   assert.doesNotMatch("+Heap(nuint size, nuint alignment)", new RegExp(allocationContext?.match ?? "(?!)"));
   const genericType = genericTypes?.patterns?.find(
     rule => rule.beginCaptures?.["1"]?.name === "entity.name.type.struct.xenon");
-  assert.match("List<int>", new RegExp(genericType?.begin ?? "(?!)"));
+  assert.match("List<int>", new RegExp(genericType?.begin ?? "(?!)", "u"));
 
   const contextual = grammar.repository["contextual-identifiers"]?.patterns ?? [];
   const thisRule = contextual.find((pattern) => pattern.name === "storage.modifier.expression.xenon");

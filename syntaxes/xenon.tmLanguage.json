@@ -7,6 +7,15 @@
       "include": "#comments"
     },
     {
+      "include": "#directives"
+    },
+    {
+      "include": "#reserved-names"
+    },
+    {
+      "include": "#characters"
+    },
+    {
       "include": "#strings"
     },
     {
@@ -14,6 +23,12 @@
     },
     {
       "include": "#language-constants"
+    },
+    {
+      "include": "#contextual-operations"
+    },
+    {
+      "include": "#special-member-names"
     },
     {
       "include": "#contextual-identifiers"
@@ -65,13 +80,25 @@
     "namespace-declarations": {
       "begin": "\\b(namespace)\\b",
       "beginCaptures": {
-        "1": { "name": "storage.modifier.declaration.xenon" }
+        "1": {
+          "name": "storage.modifier.declaration.xenon"
+        }
       },
       "end": ";|(?=[{}])",
       "patterns": [
-        { "include": "#comments" },
-        { "name": "entity.name.namespace.xenon", "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b" },
-        { "include": "#punctuation" }
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#reserved-names"
+        },
+        {
+          "name": "entity.name.namespace.xenon",
+          "match": "\\b(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*\\b"
+        },
+        {
+          "include": "#punctuation"
+        }
       ]
     },
     "comments": {
@@ -107,25 +134,25 @@
       "patterns": [
         {
           "name": "constant.numeric.integer.hexadecimal.xenon",
-          "match": "\\b0[xX][0-9A-Fa-f]+\\b"
+          "match": "\\b0[xX][0-9A-Fa-f]+(?:[uU][lL]|[uU][nN]|[lL]|[nN]|[uU])?\\b"
         },
         {
           "name": "constant.numeric.integer.binary.xenon",
-          "match": "\\b0[bB][01]+\\b"
+          "match": "\\b0[bB][01]+(?:[uU][lL]|[uU][nN]|[lL]|[nN]|[uU])?\\b"
         },
         {
           "name": "constant.numeric.float.xenon",
-          "match": "\\b(?:[0-9]+\\.[0-9]+(?:[eE][+-]?[0-9]+)?[fF]?|[0-9]+[eE][+-]?[0-9]+[fF]?|[0-9]+[fF])\\b"
+          "match": "\\b(?:[0-9]+\\.[0-9]+(?:[eE][+-]?[0-9]+)?(?:[dD]|[fF])?|[0-9]+[eE][+-]?[0-9]+(?:[dD]|[fF])?|[0-9]+(?:[dD]|[fF]))\\b"
         },
         {
           "name": "constant.numeric.integer.decimal.xenon",
-          "match": "\\b[0-9]+\\b"
+          "match": "\\b[0-9]+(?:[uU][lL]|[uU][nN]|[lL]|[nN]|[uU])?\\b"
         }
       ]
     },
     "language-constants": {
       "name": "storage.modifier.literal.xenon",
-      "match": "\\b(?:true|false|null)\\b"
+      "match": "\\b(?:false|null|true)\\b"
     },
     "contextual-identifiers": {
       "patterns": [
@@ -197,82 +224,129 @@
     "generic-types": {
       "patterns": [
         {
-          "begin": "\\b(unique|shared|weak|storage|pin|atomic)\\s*(<)(?=[^;{}]*>)",
+          "begin": "\\b(storage|atomic|shared|unique|weak|pin)\\s*(<)(?=[^;{}]*>)",
           "beginCaptures": {
-            "1": { "name": "storage.modifier.type-forming.xenon" },
-            "2": { "name": "punctuation.definition.typeparameters.begin.xenon" }
+            "1": {
+              "name": "storage.modifier.type-forming.xenon"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.begin.xenon"
+            }
           },
           "end": ">|(?=[;{}])",
           "endCaptures": {
-            "0": { "name": "punctuation.definition.typeparameters.end.xenon" }
+            "0": {
+              "name": "punctuation.definition.typeparameters.end.xenon"
+            }
           },
-          "patterns": [{ "include": "#type-arguments" }]
+          "patterns": [
+            {
+              "include": "#type-arguments"
+            }
+          ]
         },
         {
-          "begin": "\\b([A-Z][A-Za-z0-9_]*)\\s*(<)(?=[^;{}]*>)",
+          "begin": "\\b(\\p{Lu}[\\p{L}\\p{Nd}_]*)\\s*(<)(?=[^;{}]*>)",
           "beginCaptures": {
-            "1": { "name": "entity.name.type.struct.xenon" },
-            "2": { "name": "punctuation.definition.typeparameters.begin.xenon" }
+            "1": {
+              "name": "entity.name.type.struct.xenon"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.begin.xenon"
+            }
           },
           "end": ">|(?=[;{}])",
           "endCaptures": {
-            "0": { "name": "punctuation.definition.typeparameters.end.xenon" }
+            "0": {
+              "name": "punctuation.definition.typeparameters.end.xenon"
+            }
           },
-          "patterns": [{ "include": "#type-arguments" }]
+          "patterns": [
+            {
+              "include": "#type-arguments"
+            }
+          ]
         },
         {
           "name": "entity.name.type.struct.xenon",
-          "match": "\\b[A-Z][A-Za-z0-9_]*(?=\\s*<)"
+          "match": "\\b\\p{Lu}[\\p{L}\\p{Nd}_]*(?=\\s*<)"
         }
       ]
     },
     "type-arguments": {
       "patterns": [
-        { "include": "#comments" },
-        { "include": "#types" },
-        { "include": "#modifiers" },
-        { "include": "#type-forming-keywords" },
+        {
+          "include": "#reserved-names"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#modifiers"
+        },
+        {
+          "include": "#type-forming-keywords"
+        },
         {
           "begin": "<",
           "beginCaptures": {
-            "0": { "name": "punctuation.definition.typeparameters.begin.xenon" }
+            "0": {
+              "name": "punctuation.definition.typeparameters.begin.xenon"
+            }
           },
           "end": ">|(?=[;{}])",
           "endCaptures": {
-            "0": { "name": "punctuation.definition.typeparameters.end.xenon" }
+            "0": {
+              "name": "punctuation.definition.typeparameters.end.xenon"
+            }
           },
-          "patterns": [{ "include": "#type-arguments" }]
+          "patterns": [
+            {
+              "include": "#type-arguments"
+            }
+          ]
         },
         {
           "name": "entity.name.type.xenon",
-          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+          "match": "\\b(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*\\b"
         },
-        { "include": "#operators" },
-        { "include": "#punctuation" }
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
       ]
     },
     "named-types": {
       "name": "entity.name.type.xenon",
-      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=(?:\\s*(?:[&*]|\\[[,\\s]*\\]))*\\s+[A-Za-z_][A-Za-z0-9_]*\\s*(?:[=;,(){}]|$))"
+      "match": "\\b(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*(?=(?:\\s*(?:[&*]|\\[[,\\s]*\\]))*\\s+(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*\\s*(?:[=;,(){}]|$))"
     },
     "type-declarations": {
-      "match": "\\b(struct|interface|template|enum|allocator)\\s+([A-Za-z_][A-Za-z0-9_]*)(?![A-Za-z0-9_]|\\s*<)",
+      "match": "\\b(allocator|interface|template|struct|enum)\\s+((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)(?![\\p{L}\\p{Nd}_]|\\s*<)",
       "captures": {
-        "1": { "name": "storage.modifier.declaration.xenon" },
-        "2": { "name": "entity.name.type.xenon" }
+        "1": {
+          "name": "storage.modifier.declaration.xenon"
+        },
+        "2": {
+          "name": "entity.name.type.xenon"
+        }
       }
     },
     "types": {
       "name": "storage.modifier.base-types.xenon",
-      "match": "\\b(?:void|bool|char|byte|sbyte|short|ushort|int|uint|long|ulong|float|double|nint|nuint|clong|culong)\\b"
+      "match": "\\b(?:culong|double|ushort|clong|float|nuint|sbyte|short|ulong|bool|byte|char|long|nint|uint|void|int)\\b"
     },
     "modifiers": {
       "name": "storage.modifier.declaration.xenon",
-      "match": "\\b(?:async|const|readonly|static|threadlocal|virtual|override|abstract|sealed|extern|export|public|private|internal|protected)\\b"
+      "match": "\\b(?:threadlocal|protected|abstract|internal|override|readonly|private|virtual|export|extern|public|sealed|static|async|const)\\b"
     },
     "control-keywords": {
       "name": "storage.modifier.control.xenon",
-      "match": "\\b(?:switch|case|default|if|else|do|while|for|break|continue|return|try|catch|finally|throw)\\b"
+      "match": "\\b(?:continue|default|finally|return|switch|break|catch|throw|while|case|else|for|try|do|if)\\b"
     },
     "declaration-keywords": {
       "patterns": [
@@ -282,10 +356,14 @@
         },
         {
           "name": "storage.modifier.declaration.operator.xenon",
-          "match": "\\b(operator)\\s+(implicit|explicit)\\b",
+          "match": "\\b(operator)\\s+(implicit|explicit|resolve|reject)\\b",
           "captures": {
-            "1": { "name": "storage.modifier.declaration.xenon" },
-            "2": { "name": "entity.name.function.xenon" }
+            "1": {
+              "name": "storage.modifier.declaration.xenon"
+            },
+            "2": {
+              "name": "entity.name.function.xenon"
+            }
           }
         },
         {
@@ -298,7 +376,7 @@
         },
         {
           "name": "storage.modifier.declaration.type.xenon",
-          "match": "\\b(?:namespace|struct|interface|template|enum|allocator(?=\\s+[A-Za-z_]|\\s*$))\\b"
+          "match": "\\b(?:interface|namespace|template|struct|enum|allocator(?=\\s+[\\p{L}_]|\\s*$))\\b"
         },
         {
           "name": "storage.modifier.declaration.constraint.xenon",
@@ -308,23 +386,23 @@
     },
     "expression-keywords": {
       "name": "storage.modifier.expression.xenon",
-      "match": "\\b(?:this|base|get|set|sizeof|alignof|offsetof|cast|bitcast)\\b"
+      "match": "\\b(?:offsetof|alignof|bitcast|sizeof|base|cast|this|get|set)\\b"
     },
     "type-forming-keywords": {
       "name": "storage.modifier.type-forming.xenon",
-      "match": "\\b(?:(?:unique|shared|weak|storage|pin|atomic)(?=\\s*<)|function\\b)"
+      "match": "\\b(?:function|storage|atomic|shared|unique|weak|pin)\\b"
     },
     "value-forming-keywords": {
       "name": "storage.modifier.value-forming.xenon",
-      "match": "\\b(?:new|move|lock|await)\\b"
+      "match": "\\b(?:await|lock|move|new)\\b"
     },
     "lifetime-operation-keywords": {
       "name": "storage.modifier.lifetime.xenon",
-      "match": "\\b(?:malloc|calloc|free|delete|destruct|resolve|reject)\\b"
+      "match": "\\b(?:free)\\b"
     },
     "operators": {
       "name": "keyword.operator.xenon",
-      "match": "(?:<->|-->|<<=|>>=|->|\\+\\+|--|==|!=|<=|>=|&&|\\|\\||<<|>>|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|[+\\-*/%=!<>&|^~])"
+      "match": "(?:-->|<->|<<=|>>=|!=|%=|&&|&=|\\*=|\\+\\+|\\+=|--|-=|->|/=|<<|<=|==|=>|>=|>>|\\^=|\\|=|\\|\\||!|%|&|\\*|\\+|-|/|<|=|>|\\^|\\||~)"
     },
     "punctuation": {
       "patterns": [
@@ -343,6 +421,102 @@
         {
           "name": "punctuation.section.group.xenon",
           "match": "[(){}\\[\\]]"
+        }
+      ]
+    },
+    "directives": {
+      "name": "meta.preprocessor.xenon",
+      "match": "^\\s*(#\\s*(?:if|elif|else|endif))\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.directive.xenon"
+        }
+      }
+    },
+    "reserved-names": {
+      "name": "invalid.illegal.reserved.xenon",
+      "match": "\\b__xenon_[\\p{L}\\p{Nd}_]*"
+    },
+    "characters": {
+      "name": "string.quoted.single.xenon",
+      "begin": "'",
+      "end": "'|(?=$)",
+      "patterns": [
+        {
+          "name": "constant.character.escape.xenon",
+          "match": "\\\\[0nrt'\"\\\\]"
+        },
+        {
+          "name": "invalid.illegal.escape.xenon",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "special-member-names": {
+      "patterns": [
+        {
+          "match": "([~@])((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.xenon"
+            },
+            "2": {
+              "name": "entity.name.function.xenon"
+            }
+          }
+        },
+        {
+          "match": "\\b(public|private|protected|internal)\\s+((?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.declaration.xenon"
+            },
+            "2": {
+              "name": "entity.name.function.xenon"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\()\\s*(this)(?=\\s+(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.declaration.xenon"
+            }
+          }
+        }
+      ]
+    },
+    "contextual-operations": {
+      "patterns": [
+        {
+          "match": "(\\.|->)\\s*(destruct|resolve|calloc|delete|malloc|reject)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.xenon"
+            },
+            "2": {
+              "name": "entity.name.function.xenon"
+            }
+          }
+        },
+        {
+          "match": "\\b(culong|double|ushort|clong|float|nuint|sbyte|short|ulong|bool|byte|char|long|nint|uint|void|int)\\s+(destruct|resolve|calloc|delete|malloc|reject)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.base-types.xenon"
+            },
+            "2": {
+              "name": "entity.name.function.xenon"
+            }
+          }
+        },
+        {
+          "name": "entity.name.function.xenon",
+          "match": "\\b(?:destruct|resolve|calloc|delete|malloc|reject)(?=\\s*\\([^(){};]*\\)\\s*(?:\\{|where\\b))"
+        },
+        {
+          "name": "storage.modifier.lifetime.xenon",
+          "match": "(?<![.>])\\b(?:destruct|resolve|calloc|delete|malloc|reject)(?=\\s*\\()"
         }
       ]
     }

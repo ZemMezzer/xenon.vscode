@@ -16,6 +16,77 @@ const registry = new Registry({
 });
 const grammar = registry.loadGrammar("source.xenon");
 
+test("compiler keywords and fixed tokens have lexical scopes with the server stopped", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  const facts: { keywords: Record<string, string[]>; fixedTokens: Record<string, string> } =
+    JSON.parse(readFileSync("scripts/editor-vocabulary.json", "utf8"));
+  for (const word of Object.values(facts.keywords).flat()) {
+    const tokens = loaded.tokenizeLine(word === "allocator" ? "allocator Heap {}" : word).tokens;
+    assert.ok(tokens[0].scopes.some(scope => scope.startsWith("storage.modifier.")), word);
+  }
+  for (const spelling of Object.keys(facts.fixedTokens)) {
+    const tokens = loaded.tokenizeLine(spelling).tokens;
+    assert.equal(tokens.length, 1, spelling);
+    assert.ok(tokens[0].scopes.some(scope => /^(keyword\.operator|punctuation\.)/.test(scope)), spelling);
+  }
+});
+
+test("literals, supplementary letters, directives and contextual member names retain their lexical scopes", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  for (const [source, text, scope] of [
+    ["namespace Мир.𐐀;", "Мир", "entity.name.namespace.xenon"],
+    ["namespace Мир.𐐀;", "𐐀", "entity.name.namespace.xenon"],
+    ["char c = '🌒';", "🌒", "string.quoted.single.xenon"],
+    [String.raw`char c = '\n';`, String.raw`\n`, "constant.character.escape.xenon"],
+    [String.raw`char c = '\q';`, String.raw`\q`, "invalid.illegal.escape.xenon"],
+    ["#if XENON_DEBUG", "#if", "keyword.control.directive.xenon"],
+    ["int __xenon_reserved;", "__xenon_reserved", "invalid.illegal.reserved.xenon"],
+    ["public @Box(int n)", "Box", "entity.name.function.xenon"],
+    ["~Box()", "Box", "entity.name.function.xenon"],
+    ["public Box()", "Box", "entity.name.function.xenon"],
+    ["int Next(this int x)", "this", "storage.modifier.declaration.xenon"],
+  ]) {
+    const at = source.indexOf(text);
+    const token = loaded.tokenizeLine(source).tokens.find(t => t.startIndex <= at && at < t.endIndex);
+    assert.ok(token?.scopes.includes(scope), source);
+  }
+  for (const number of ["42ul", "42UN", "0b101u", "0xFaL", "12.5d", "1E+3F", "2d"]) {
+    const tokens = loaded.tokenizeLine("var n = " + number + ";").tokens;
+    assert.ok(tokens.some(t => t.startIndex === 8 && t.endIndex === 8 + number.length &&
+      t.scopes.some(scope => scope.startsWith("constant.numeric."))), number);
+  }
+});
+
+test("contextual operations and reserved identifiers depend on their source context", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  function scopesAt(source: string, offset: number) {
+    return loaded!.tokenizeLine(source).tokens.find(t => t.startIndex <= offset && offset < t.endIndex)!.scopes;
+  }
+  const { contextualOperations } = JSON.parse(readFileSync("scripts/editor-vocabulary.json", "utf8"));
+  for (const name of contextualOperations as string[]) {
+    const call = "return " + name + "(arg);";
+    assert.ok(scopesAt(call, call.indexOf(name)).includes("storage.modifier.lifetime.xenon"), call);
+    for (const source of ["int Apply(int " + name + ") { return " + name + "; }",
+      "int " + name + "(int value)", "obj . " + name + "(1);", "ptr->" + name + "(1);"]) {
+      for (const occurrence of source.matchAll(new RegExp(name, "g")))
+        assert.ok(!scopesAt(source, occurrence.index!).includes("storage.modifier.lifetime.xenon"), source);
+    }
+  }
+  for (const source of ["struct __xenon_bad {}", "namespace Demo.__xenon_bad;", "Box<__xenon_bad> x;"]) {
+    assert.ok(scopesAt(source, source.indexOf("__xenon_bad")).includes("invalid.illegal.reserved.xenon"), source);
+  }
+  for (const [definition, name] of [
+    ["Item resolve(Item x) { return x; }", "resolve"],
+    ["Item* malloc(int n) { return null; }", "malloc"],
+    ["Box<Item> reject(Item x) { return x; }", "reject"],
+  ]) {
+    assert.ok(scopesAt(definition, definition.indexOf(name)).includes("entity.name.function.xenon"), definition);
+  }
+});
+
 test("qualified namespaces keep namespace scopes before semantic analysis", async () => {
   const loaded = await grammar;
   assert.ok(loaded);

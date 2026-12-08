@@ -124,6 +124,15 @@
           ],
           "lifetimeOperation": [
             "storage.modifier.lifetime.xenon"
+          ],
+          "field": [
+            "variable.other.member.xenon"
+          ],
+          "constant": [
+            "variable.other.constant.xenon"
+          ],
+          "constructor": [
+            "entity.name.function.xenon"
           ]
         }
       }
@@ -150,10 +159,71 @@
         "title": "Show Language Server Output",
         "category": "Xenon"
       }
+    ],
+    "semanticTokenTypes": [
+      {
+        "id": "controlKeyword",
+        "superType": "keyword",
+        "description": "Xenon control keyword"
+      },
+      {
+        "id": "declarationKeyword",
+        "superType": "keyword",
+        "description": "Xenon declaration keyword"
+      },
+      {
+        "id": "expressionKeyword",
+        "superType": "keyword",
+        "description": "Xenon expression keyword"
+      },
+      {
+        "id": "baseTypeKeyword",
+        "superType": "keyword",
+        "description": "Xenon base type keyword"
+      },
+      {
+        "id": "literalKeyword",
+        "superType": "keyword",
+        "description": "Xenon literal keyword"
+      },
+      {
+        "id": "typeKeyword",
+        "superType": "keyword",
+        "description": "Xenon type keyword"
+      },
+      {
+        "id": "valueKeyword",
+        "superType": "keyword",
+        "description": "Xenon value keyword"
+      },
+      {
+        "id": "lifetimeOperation",
+        "superType": "keyword",
+        "description": "Xenon lifetime operation"
+      },
+      {
+        "id": "field",
+        "superType": "property",
+        "description": "Xenon field"
+      },
+      {
+        "id": "constant",
+        "superType": "variable",
+        "description": "Xenon constant"
+      },
+      {
+        "id": "constructor",
+        "superType": "method",
+        "description": "Xenon constructor"
+      }
     ]
   },
   "scripts": {
     "clean": "node ./scripts/clean.mjs",
+    "generate:grammar": "node ./scripts/generate-grammar.mjs --write",
+    "check:grammar": "node ./scripts/generate-grammar.mjs --check",
+    "check:vocabulary": "dotnet run --project ../xenon.lang/xenon/engineering/Xenon.EditorVocabulary -c Release -- --check scripts/editor-vocabulary.json",
+    "update:vocabulary": "dotnet run --project ../xenon.lang/xenon/engineering/Xenon.EditorVocabulary -c Release -- --write scripts/editor-vocabulary.json",
     "check-types": "tsc --noEmit",
     "compile": "npm run check-types && node ./esbuild.mjs",
     "watch": "node ./esbuild.mjs --watch",
@@ -161,7 +231,7 @@
     "compile-tests": "tsc -p ./test/tsconfig.json",
     "test:integration": "npm run compile && npm run compile-tests && node ./dist-test/runDevelopmentTest.js",
     "test:installed": "npm run package && npm run compile-tests && node ./dist-test/runInstalledTest.js",
-    "test": "npm run test:unit && npm run compile",
+    "test": "npm run check:grammar && npm run test:unit && npm run compile",
     "package": "npm run clean && npm run test && vsce package --no-dependencies",
     "vscode:prepublish": "npm run compile"
   },
