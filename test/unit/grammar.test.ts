@@ -16,6 +16,18 @@ const registry = new Registry({
 });
 const grammar = registry.loadGrammar("source.xenon");
 
+test("allocation type names and function declarations retain distinct scopes", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  for (const target of ["Box", "Library.Box"]) {
+    const source = `Box* Make() { return new ${target}(); }`;
+    const tokens = loaded.tokenizeLine(source).tokens;
+    const scopeAt = (offset: number) => tokens.find(t => t.startIndex <= offset && offset < t.endIndex)!.scopes;
+    assert.ok(scopeAt(source.indexOf("Make")).includes("entity.name.function.xenon"));
+    assert.ok(scopeAt(source.lastIndexOf("Box")).includes("entity.name.type.xenon"));
+  }
+});
+
 const fixtureDir = "test/fixtures/snapshots";
 for (const file of readdirSync(fixtureDir).filter(name => name.endsWith(".xe")).sort()) {
   test(`TextMate scope snapshot for ${file}`, async () => {

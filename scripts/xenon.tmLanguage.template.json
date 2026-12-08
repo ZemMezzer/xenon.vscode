@@ -61,10 +61,17 @@
       "include": "#type-forming-keywords"
     },
     {
+      "include": "#allocation-type"
+    },
+    {
       "include": "#value-forming-keywords"
     },
     {
       "include": "#lifetime-operation-keywords"
+    },
+    {
+      "name": "entity.name.function.xenon",
+      "match": "\\b{{identifier}}(?=\\s*\\([^(){};]*\\)\\s*(?:\\{|where\\b))"
     },
     {
       "include": "#named-types"
@@ -519,6 +526,29 @@
           "match": "(?<![.>])\\b(?:{{contextualOperations}})(?=\\s*\\()"
         }
       ]
+    },
+    "allocation-type": {
+      "match": "\\b(new)\\s+((?:{{identifier}}\\s*\\.\\s*)*)((?!(?:{{BaseTypeKeyword}})\\b){{identifier}})(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.value-forming.xenon"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "{{identifier}}",
+              "name": "entity.name.namespace.xenon"
+            },
+            {
+              "match": "\\.",
+              "name": "punctuation.separator.xenon"
+            }
+          ]
+        },
+        "3": {
+          "name": "entity.name.type.xenon"
+        }
+      }
     }
   }
 }

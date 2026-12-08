@@ -61,10 +61,17 @@
       "include": "#type-forming-keywords"
     },
     {
+      "include": "#allocation-type"
+    },
+    {
       "include": "#value-forming-keywords"
     },
     {
       "include": "#lifetime-operation-keywords"
+    },
+    {
+      "name": "entity.name.function.xenon",
+      "match": "\\b(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*(?=\\s*\\([^(){};]*\\)\\s*(?:\\{|where\\b))"
     },
     {
       "include": "#named-types"
@@ -519,6 +526,29 @@
           "match": "(?<![.>])\\b(?:destruct|resolve|calloc|delete|malloc|reject)(?=\\s*\\()"
         }
       ]
+    },
+    "allocation-type": {
+      "match": "\\b(new)\\s+((?:(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*\\s*\\.\\s*)*)((?!(?:culong|double|ushort|clong|float|nuint|sbyte|short|ulong|bool|byte|char|long|nint|uint|void|int)\\b)(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.value-forming.xenon"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "(?!__xenon_)[\\p{L}_][\\p{L}\\p{Nd}_]*",
+              "name": "entity.name.namespace.xenon"
+            },
+            {
+              "match": "\\.",
+              "name": "punctuation.separator.xenon"
+            }
+          ]
+        },
+        "3": {
+          "name": "entity.name.type.xenon"
+        }
+      }
     }
   }
 }
