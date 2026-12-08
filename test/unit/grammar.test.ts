@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { loadWASM, OnigScanner, OnigString } from "vscode-oniguruma";
-import { parseRawGrammar, Registry } from "vscode-textmate";
+import { INITIAL, parseRawGrammar, Registry } from "vscode-textmate";
 
 const require = createRequire(import.meta.url);
 const wasm = readFileSync(require.resolve("vscode-oniguruma/release/onig.wasm"));
@@ -15,6 +15,28 @@ const registry = new Registry({
   loadGrammar: async () => parseRawGrammar(readFileSync("syntaxes/xenon.tmLanguage.json", "utf8"), "xenon.json")
 });
 const grammar = registry.loadGrammar("source.xenon");
+
+const fixtureDir = "test/fixtures/snapshots";
+for (const file of readdirSync(fixtureDir).filter(name => name.endsWith(".xe")).sort()) {
+  test(`TextMate scope snapshot for ${file}`, async () => {
+    const loaded = await grammar;
+    assert.ok(loaded);
+    let state = INITIAL;
+    const actual: string[] = [];
+    const lines = readFileSync(`${fixtureDir}/${file}`, "utf8").replace(/\r\n?/g, "\n").split("\n");
+    for (const [lineNumber, line] of lines.entries()) {
+      const result = loaded.tokenizeLine(line, state);
+      state = result.ruleStack;
+      for (const token of result.tokens) {
+        const end = Math.min(line.length, token.endIndex);
+        if (token.startIndex === end) continue;
+        actual.push(`${lineNumber}:${token.startIndex}-${end} ${JSON.stringify(line.slice(token.startIndex, end))} | ${token.scopes.join(" ")}`);
+      }
+    }
+    const expected = readFileSync(`${fixtureDir}/${file}.scopes.json`, "utf8");
+    assert.deepEqual(actual, JSON.parse(expected));
+  });
+}
 
 test("compiler keywords and fixed tokens have lexical scopes with the server stopped", async () => {
   const loaded = await grammar;
