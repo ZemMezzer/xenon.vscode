@@ -3,6 +3,7 @@ const { createHash } = require("node:crypto");
 const { readFile, writeFile } = require("node:fs/promises");
 const { join } = require("node:path");
 const vscode = require("vscode");
+const { inlayHints, verifyHintAfterEdit } = require("./inlay-hints.cjs");
 
 const position = point => point.line + ":" + point.character;
 
@@ -36,10 +37,14 @@ exports.run = async () => {
     const sourceHash = createHash("sha256").update(document.getText()).digest("hex");
     assert.equal(sourceHash, plan.sourceHash);
     await vscode.window.showTextDocument(document);
-    if (plan.method !== "textDocument/documentSymbol") throw new Error("Unsupported editor request " + plan.method);
-    const observation = await outline(document);
+    let observation;
+    if (plan.method === "textDocument/documentSymbol") observation = await outline(document);
+    else if (plan.method === "textDocument/inlayHint")
+      observation = await inlayHints(document, plan.start, plan.end);
+    else throw new Error("Unsupported editor request " + plan.method);
     records.push({ ...plan, sourceHash, observation });
   }
+  if (run.plans.some(plan => plan.method === "textDocument/inlayHint")) await verifyHintAfterEdit(run.workspace);
   await writeFile(run.output, JSON.stringify({ layer: "editor", runId: run.id, inputHash: run.inputHash, records }),
     { flag: "wx" });
 };
