@@ -244,7 +244,7 @@ test("language configuration and TextMate grammar remain valid JSON with actual 
   assert.match("@Value(Heap* provider)", new RegExp(allocationContext?.match ?? "(?!)"));
   assert.doesNotMatch("+Heap(nuint size, nuint alignment)", new RegExp(allocationContext?.match ?? "(?!)"));
   const genericType = genericTypes?.patterns?.find(
-    rule => rule.beginCaptures?.["1"]?.name === "entity.name.type.struct.xenon");
+    rule => rule.beginCaptures?.["1"]?.name === "entity.name.type.xenon");
   assert.match("List<int>", new RegExp(genericType?.begin ?? "(?!)", "u"));
 
   const contextual = grammar.repository["contextual-identifiers"]?.patterns ?? [];

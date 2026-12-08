@@ -37,6 +37,12 @@
       "include": "#namespace-declarations"
     },
     {
+      "include": "#alias-declarations"
+    },
+    {
+      "include": "#enum-declarations"
+    },
+    {
       "include": "#type-declarations"
     },
     {
@@ -256,7 +262,7 @@
           "begin": "\\b({{capitalizedIdentifier}})\\s*(<)(?=[^;{}]*>)",
           "beginCaptures": {
             "1": {
-              "name": "entity.name.type.struct.xenon"
+              "name": "entity.name.type.xenon"
             },
             "2": {
               "name": "punctuation.definition.typeparameters.begin.xenon"
@@ -275,7 +281,7 @@
           ]
         },
         {
-          "name": "entity.name.type.struct.xenon",
+          "name": "entity.name.type.xenon",
           "match": "\\b{{capitalizedIdentifier}}(?=\\s*<)"
         }
       ]
@@ -496,7 +502,7 @@
     "contextual-operations": {
       "patterns": [
         {
-          "match": "(\\.|->)\\s*({{contextualOperations}})(?=\\s*\\()",
+          "match": "(\\.|->)\\s*({{identifier}})(?=\\s*\\()",
           "captures": {
             "1": {
               "name": "keyword.operator.xenon"
@@ -549,6 +555,63 @@
           "name": "entity.name.type.xenon"
         }
       }
+    },
+    "alias-declarations": {
+      "match": "\\b(using)\\s+({{identifier}})(?=\\s*=)",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.declaration.using.xenon"
+        },
+        "2": {
+          "name": "entity.name.alias.xenon"
+        }
+      }
+    },
+    "enum-declarations": {
+      "begin": "\\b(enum)\\s+({{identifier}})",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.declaration.xenon"
+        },
+        "2": {
+          "name": "entity.name.type.xenon"
+        }
+      },
+      "end": "(?<=\\})|(?=;|\\b(?:struct|enum|namespace)\\b)",
+      "patterns": [
+        {
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.group.xenon"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.group.xenon"
+            }
+          },
+          "patterns": [
+            {
+              "name": "variable.other.enummember.xenon",
+              "match": "(?:(?<=\\{)|(?<=,)|^)\\s*\\K{{identifier}}(?=\\s*(?:=|,|}|$))"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
     }
   }
 }

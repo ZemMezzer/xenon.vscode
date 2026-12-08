@@ -121,6 +121,24 @@ test("contextual operations and reserved identifiers depend on their source cont
   }
 });
 
+test("multiline enum members, comments and following aliases retain their scopes", async () => {
+  const loaded = await grammar;
+  assert.ok(loaded);
+  let stack = loaded.tokenizeLine("enum Color {").ruleStack;
+  for (const [line, token, scope] of [
+    ["  Red = 1,", "Red", "variable.other.enummember.xenon"],
+    ["  // Blue,", "Blue", "comment.line.double-slash.xenon"],
+    ["  Green", "Green", "variable.other.enummember.xenon"],
+    ["}", "}", "punctuation.section.group.xenon"],
+    ["using Shade = Color;", "Shade", "entity.name.alias.xenon"]
+  ]) {
+    const result = loaded.tokenizeLine(line, stack);
+    const offset = line.indexOf(token);
+    assert.ok(result.tokens.find(t => t.startIndex <= offset && offset < t.endIndex)?.scopes.includes(scope), line);
+    stack = result.ruleStack;
+  }
+});
+
 test("qualified namespaces keep namespace scopes before semantic analysis", async () => {
   const loaded = await grammar;
   assert.ok(loaded);
