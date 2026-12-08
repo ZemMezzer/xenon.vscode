@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
@@ -7,19 +8,31 @@ const { loadWASM, OnigScanner, OnigString } = require("vscode-oniguruma");
 const { INITIAL, Registry, parseRawGrammar } = require("vscode-textmate");
 const [fixtures, output] = process.argv.slice(2);
 if (!fixtures || !output) throw new Error("Expected a fixture directory and result file.");
+const { XENON_FEATURE_RUN_ID: runId, XENON_FEATURE_INPUT_HASH: inputHash } = process.env;
+const executionReport = runId !== undefined || inputHash !== undefined;
+if (executionReport && (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(runId) ||
+    !/^[a-f0-9]{64}$/.test(inputHash)))
+  throw new Error("A collection run requires a UUID XENON_FEATURE_RUN_ID and SHA-256 XENON_FEATURE_INPUT_HASH.");
+const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const wasm = readFileSync(require.resolve("vscode-oniguruma/release/onig.wasm"));
 await loadWASM(wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength));
 const grammarPath = new URL("../syntaxes/xenon.tmLanguage.json", import.meta.url);
+const grammarBytes = readFileSync(grammarPath);
 const registry = new Registry({
   onigLib: Promise.resolve({ createOnigScanner: p => new OnigScanner(p), createOnigString: t => new OnigString(t) }),
-  loadGrammar: async () => parseRawGrammar(readFileSync(grammarPath, "utf8"), "xenon.json"),
+  loadGrammar: async () => parseRawGrammar(grammarBytes.toString("utf8"), "xenon.json"),
 });
 const grammar = await registry.loadGrammar("source.xenon");
 const results = {};
+const fixtureHashes = Object.create(null);
+const queries = [];
 for (const file of readdirSync(fixtures).filter(f => f.endsWith(".fixture.json")).sort()) {
-  const fixture = JSON.parse(readFileSync(join(fixtures, file), "utf8").replace(/^\uFEFF/, ""));
+  const name = file.slice(0, -".fixture.json".length);
+  const bytes = readFileSync(join(fixtures, file));
+  const fixture = JSON.parse(bytes.toString("utf8").replace(/^\uFEFF/, ""));
+  if (executionReport) fixtureHashes[name] = sha256(bytes);
   const files = { ...fixture.files };
-  for (const step of fixture.steps) {
+  for (const [index, step] of fixture.steps.entries()) {
     if (step.text !== undefined) files[step.file] = step.text;
     if (!step.lexical?.length) continue;
     const anchors = new Map();
@@ -41,12 +54,18 @@ for (const file of readdirSync(fixtures).filter(f => f.endsWith(".fixture.json")
         state = parsed.ruleStack;
         if (line !== before.length - 1) continue;
         const token = parsed.tokens.find(t => t.startIndex <= character && character < t.endIndex);
-        results[file.slice(0, -".fixture.json".length) + "#" + check.id] = token && {
+        const key = name + "#" + check.id;
+        if (Object.hasOwn(results, key)) throw new Error("Duplicate lexical query: " + key);
+        results[key] = token ? {
           text: lines[line].slice(token.startIndex, token.endIndex), scopes: token.scopes,
-        };
+        } : executionReport ? null : undefined;
+        if (executionReport) queries.push({ fixture: name, id: check.id, method: "textmate", file: step.file, step: index });
       }
     }
   }
 }
-writeFileSync(output, JSON.stringify(results));
+const observation = JSON.stringify(results);
+writeFileSync(output, executionReport
+  ? JSON.stringify({ runId, inputHash, layer: "lexical", fixtureHashes, grammarHash: sha256(grammarBytes), queries, observation })
+  : observation);
 registry.dispose();
