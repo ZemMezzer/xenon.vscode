@@ -11,6 +11,21 @@ permissions:
 jobs:
   editor:
     # Keep the reusable workflow and the compiler checkout on the same commit.
-    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@f5bd28654888822d6efff888701472aea22120f1
+    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@99fe1e9c25011fe03517f8869ed61d441d718ccc
     with:
-      compiler-ref: f5bd28654888822d6efff888701472aea22120f1
+      compiler-ref: 99fe1e9c25011fe03517f8869ed61d441d718ccc
+
+  required:
+    name: Required extension validation
+    needs: editor
+    if: ${{ always() }}
+    runs-on: windows-latest
+    steps:
+      - name: Require successful editor validation
+        shell: pwsh
+        env:
+          EDITOR_RESULT: ${{ needs.editor.result }}
+        run: |
+          if ($env:EDITOR_RESULT -cne 'success') {
+            throw "Editor validation concluded with '$env:EDITOR_RESULT'."
+          }
