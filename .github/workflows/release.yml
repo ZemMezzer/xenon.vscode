@@ -6,11 +6,18 @@ on:
       - "*.*.*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  validate:
+    name: Test tagged extension
+    uses: ./.github/workflows/language-services.yml
+
   release:
     name: Build and publish VSIX
+    needs: validate
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
