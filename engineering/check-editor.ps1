@@ -107,7 +107,7 @@ try {
         $env:NODE_OPTIONS = '--test-reporter=tap'
         try { Invoke-Check $npm @('run','test:unit') }
         finally { Remove-Item Env:NODE_OPTIONS -ErrorAction SilentlyContinue }
-        $gate.passed = Read-EditorTap $log @('extension manifest wires the production bundle and required contributions')
+        $gate.passed = Read-EditorTap $log @(Get-EditorUnitTests)
     }
     Invoke-Gate 'validators' {
         Invoke-Check node @('--test','--test-reporter=tap','engineering/*.test.mjs')

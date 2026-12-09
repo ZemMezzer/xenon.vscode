@@ -2,6 +2,12 @@ function Get-EditorGates {
     'prepare', 'vocabulary', 'grammar', 'unit', 'validators', 'coverage', 'development-host', 'package', 'installed-host'
 }
 
+function Get-EditorUnitTests {
+    'extension manifest wires the production bundle and required contributions',
+    'lexical execution report identifies the grammar, input fixture and executed queries',
+    'editor diagnostics wait through a stale notification and a delayed VS Code collection update'
+}
+
 function Get-EditorValidatorTests {
     'editor evidence belongs to the document, request and extension-host run that produced it',
     'scope results bind the exact grammar and every fixture, including executed checks without a match',
@@ -69,10 +75,7 @@ function Assert-EditorEvidence([string]$Directory, [string]$Compiler) {
             [DateTimeOffset]$gate.finished -gt [DateTimeOffset]$summary.finished -or
             !(Test-Path -LiteralPath (Join-Path $Directory "$name.log") -PathType Leaf)) { throw "Invalid gate: $name" }
     }
-    $unit = Read-EditorTap (Join-Path $Directory 'unit.log') @(
-        'extension manifest wires the production bundle and required contributions',
-        'lexical execution report identifies the grammar, input fixture and executed queries',
-        'editor diagnostics wait through a stale notification and a delayed VS Code collection update')
+    $unit = Read-EditorTap (Join-Path $Directory 'unit.log') @(Get-EditorUnitTests)
     $validators = Read-EditorTap (Join-Path $Directory 'validators.log') @(Get-EditorValidatorTests)
     if ($unit -ne $summary.gates.unit.passed -or $validators -ne $summary.gates.validators.passed) { throw 'TAP counts changed' }
     foreach ($name in 'development-host', 'installed-host') {
