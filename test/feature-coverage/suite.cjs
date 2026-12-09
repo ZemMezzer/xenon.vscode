@@ -5,6 +5,7 @@ const { isAbsolute, join, relative } = require("node:path");
 const vscode = require("vscode");
 const { createConverter } = require("vscode-languageclient/lib/common/codeConverter");
 const { verifyHintAfterEdit } = require("./inlay-hints.cjs");
+const { editorCompletion, verifyCompletionApplication } = require("./completion.cjs");
 const { editorDiagnostics } = require("./diagnostics.cjs");
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -92,7 +93,7 @@ async function observe(document, plan, directory) {
     case "textDocument/completion": {
       const list = await command("vscode.executeCompletionItemProvider", uri, pos);
       return list ? { isIncomplete: list.isIncomplete, items: list.items.map(item => ({
-        ...convert.asCompletionItem(item, true), documentation: item.documentation && markup(item.documentation),
+        ...editorCompletion(item, convert), documentation: item.documentation && markup(item.documentation),
       })) } : null;
     }
     case "textDocument/prepareRename": {
@@ -159,7 +160,8 @@ exports.run = async () => {
           if (plan.expectedErrorCode == null) throw error;
           observation = { editorError: error.message };
         }
-        records.push({ ...plan, sourceHash, generation, observation: normalized(observation) });
+        records.push({ ...plan, sourceHash, generation,
+          observation: plan.method === "textDocument/completion" ? observation : normalized(observation) });
       } catch (error) {
         throw new Error(plan.fixture + "#" + plan.query + " (" + plan.method + "): " + error.stack);
       }
@@ -168,6 +170,8 @@ exports.run = async () => {
   }
   if (scenario.name === "bindings-and-scope" && records.some(r => r.method === "textDocument/inlayHint"))
     await verifyHintAfterEdit(directory);
+  if (scenario.name === "struct-construction-services" && records.some(r => r.method === "textDocument/completion"))
+    await verifyCompletionApplication(directory);
   await writeFile(process.env.XENON_COVERAGE_OUTPUT, JSON.stringify({
     runId: run.id, inputHash: run.inputHash, fixture: scenario.name, records }), { flag: "wx" });
 };
