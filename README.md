@@ -116,3 +116,15 @@ Changing `xenon.executablePath` while the extension is active stops the current 
 ### Await and resumable functions
 
 The extension highlights `async`, `await`, `resolve` and `reject`, and includes snippets for async functions, await expressions and protocol operators. The language server provides protocol diagnostics, async signatures and keyword completion. The explicit `async` modifier selects completion semantics; `await` is allowed only inside async functions. Async functions without await complete synchronously without a coroutine frame. Awaitable and return types remain ordinary library structs, including for `async Main`.
+
+## Testing the extension
+
+Install the locked dependencies with `npm ci`. Check out the compiler commit recorded in `engineering/compiler-revision.txt`, initialize its LLVM submodule, and build its patched runtime for the host. On Windows x64, use `cmake --build build/win_x64/cmake --config Release --target xenon-llvm-runtime` from the configured compiler checkout.
+
+From the extension repository run the full integration check with the path to that checkout.
+
+```powershell
+pwsh -File engineering/check-editor.ps1 -Compiler <compiler-checkout>
+```
+
+The run writes its report under `coverage/editor/<run-id>/`. It checks the vocabulary exported from the selected compiler, the generated grammar, scope mappings, unit tests and shared semantic contracts in real VS Code hosts. It also builds a VSIX and exercises the installed extension. To test a newer compiler, update the revision in the extension repository and run the same checks. [Development rules](AGENTS.md)
