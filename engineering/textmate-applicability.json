@@ -1,0 +1,6 @@
+{
+  "TextMate assigns scopes from source spelling and grammar. Changing the storage returned by a function can invalidate its lifetime while leaving the lexical scopes at the call identical.": [
+    "borrow-checking/lexical",
+    "lifetime-analysis/lexical"
+  ]
+}

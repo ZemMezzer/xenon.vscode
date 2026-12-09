@@ -1,0 +1,2770 @@
+{
+  "notApplicable": {
+    "borrow-checking": "TextMate assigns scopes from source spelling and grammar. Changing the storage returned by a function can invalidate its lifetime while leaving the lexical scopes at the call identical.",
+    "lifetime-analysis": "TextMate assigns scopes from source spelling and grammar. Changing the storage returned by a function can invalidate its lifetime while leaving the lexical scopes at the call identical."
+  },
+  "obligations": [
+    {
+      "feature": "free-functions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "nominal-result-navigation",
+      "query": "lexical-free-functions",
+      "ids": [
+        "declaration-site-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "numeric-suffixes-scope",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-hex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-bin",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-exp",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-signedExp",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-native",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-unsignedNative",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-dbl",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "unicode-characters",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "unicode-characters-scope",
+      "ids": [
+        "quoted-delimiter"
+      ]
+    },
+    {
+      "feature": "strings",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "strings-scope",
+      "ids": [
+        "quoted-delimiter"
+      ]
+    },
+    {
+      "feature": "booleans",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "booleans-scope",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "locals",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "locals-scope",
+      "ids": [
+        "declaration-site-scope"
+      ]
+    },
+    {
+      "feature": "type-inference",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "type-inference-scope",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "parameters",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "parameters-scope",
+      "ids": [
+        "declaration-site-scope"
+      ]
+    },
+    {
+      "feature": "shadowing",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "nested-shadow-services",
+      "query": "inner-name",
+      "ids": [
+        "inner-declaration-scope"
+      ]
+    },
+    {
+      "feature": "shadowing",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "nested-shadow-services",
+      "query": "outer-name",
+      "ids": [
+        "outer-declaration-scope"
+      ]
+    },
+    {
+      "feature": "constants",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "constants-scope",
+      "ids": [
+        "declaration-site-scope"
+      ]
+    },
+    {
+      "feature": "arrays",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-arrays",
+      "query": "arrays-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "pointers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-pointers",
+      "query": "pointers-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "references",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-references",
+      "query": "references-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "readonly-references",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-readonly-references",
+      "query": "readonly-references-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "unique-handles",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-unique-handles",
+      "query": "unique-handles-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "shared-handles",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-shared-handles",
+      "query": "shared-handles-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "weak-handles",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-weak-handles",
+      "query": "weak-handles-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "storage",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-storage",
+      "query": "storage-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "pin",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-pin",
+      "query": "pin-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "primitive-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "primitive-types",
+      "query": "clong-scope",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "structs",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "structs-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "interfaces",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "interfaces-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "inheritance",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "transitive-base-services",
+      "query": "scope",
+      "ids": [
+        "lexical-role"
+      ]
+    },
+    {
+      "feature": "virtual-dispatch",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "virtual-dispatch-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "properties",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "property-slot-services",
+      "query": "getter-scope",
+      "ids": [
+        "lexical-role"
+      ]
+    },
+    {
+      "feature": "static-members",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "static-members-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "indexers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "indexers-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "overloads",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "generic-callables",
+      "query": "overloads-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "extensions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "extension-word",
+      "ids": [
+        "lexical-token"
+      ]
+    },
+    {
+      "feature": "generic-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "generic-type-name",
+      "ids": [
+        "lexical-token"
+      ]
+    },
+    {
+      "feature": "templates",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "template-word",
+      "ids": [
+        "lexical-token"
+      ]
+    },
+    {
+      "feature": "function-pointers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "pointer-word",
+      "ids": [
+        "lexical-token"
+      ]
+    },
+    {
+      "feature": "generic-functions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "generic-function-parameter",
+      "ids": [
+        "lexical-token"
+      ]
+    },
+    {
+      "feature": "allocator-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "allocator-types-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "allocator-allocation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "allocator-allocation-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "allocator-deallocation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "allocator-deallocation-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "context-constructors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "context-constructors-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "allocator-fields",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocation-protocol-services",
+      "query": "allocator-field-modifier",
+      "ids": [
+        "field-declaration-modifier"
+      ]
+    },
+    {
+      "feature": "constructors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "constructors-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "constructor-delegation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "constructor-delegation-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "destructors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "destructors-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "custom-allocation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "custom-allocation-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "explicit-delete",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "explicit-delete-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "operator-overloads",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "user-operators",
+      "query": "operator-overloads-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "implicit-conversions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "user-operators",
+      "query": "implicit-conversions-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "explicit-conversions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "user-operators",
+      "query": "explicit-conversions-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "async-functions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "async-functions-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "task-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "task-types-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "resolve-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "resolve-operators-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "reject-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "reject-operators-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "await-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "await-operators-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "await-expressions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "await-expressions-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "move-semantics",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "move-semantics-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "typed-exceptions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "typed-exceptions-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "using-declarations",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "using-declarations-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "stack-arrays",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "stack-arrays-lex",
+      "ids": [
+        "stack-extent-delimiter"
+      ]
+    },
+    {
+      "feature": "heap-arrays",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "heap-arrays-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "atomic-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "atomic-types-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "swap",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "swap-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "compare-exchange",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "compare-exchange-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "layout-intrinsics",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "layout-intrinsics-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "enums",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "enums-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "enum-members",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "enum-members-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "thread-local-storage",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "thread-local-storage-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "access-modifiers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "access-modifiers-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "extern-declarations",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "extern-declarations-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "export-declarations",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "export-declarations-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "switch-statements",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "switch-statements-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "function-values",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "function-values-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "lambda-captures",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "lambda-captures-lex",
+      "ids": [
+        "capturing-arrow"
+      ]
+    },
+    {
+      "feature": "loops",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "loops-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "namespaces",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "imports-and-profiles",
+      "query": "namespaces-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "imports",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "imports-and-profiles",
+      "query": "imports-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "aliases",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "imports-and-profiles",
+      "query": "aliases-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "conditional-source",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "project-conditional-services",
+      "query": "directive",
+      "ids": [
+        "compiler-directive"
+      ]
+    },
+    {
+      "feature": "documentation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "project-documentation-services",
+      "query": "comment-prefix",
+      "ids": [
+        "attached-doc-trivia"
+      ]
+    },
+    {
+      "feature": "binary-libraries",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "binary-library",
+      "query": "import",
+      "ids": [
+        "library-import"
+      ]
+    },
+    {
+      "feature": "weak-lock",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "weak-lock-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "raw-malloc",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "raw-malloc-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "raw-calloc",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "raw-calloc-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "raw-free",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "raw-free-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "explicit-destruction",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "explicit-destruction-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "null-literals",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "null-literals-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "pointer-dereference",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "pointer-dereference-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "synthetic-members",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "synthetic-members-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "instance-fields",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "instance-fields-lex",
+      "ids": [
+        "field-type"
+      ]
+    },
+    {
+      "feature": "property-accessors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "property-accessors-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "positional-construction",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "lexical-positional-construction",
+      "ids": [
+        "declaration-site-scope"
+      ]
+    },
+    {
+      "feature": "address-of",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "address-of-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "arithmetic-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "arithmetic-operators-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "bitwise-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "bitwise-operators-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "logical-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "logical-operators-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "compound-assignments",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "compound-assignments-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "increments",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "increments-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "generic-interfaces",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "closed-interface-services",
+      "query": "scope",
+      "ids": [
+        "lexical-role"
+      ]
+    },
+    {
+      "feature": "interface-inheritance",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "constrained-interfaces",
+      "query": "interface-inheritance-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "generic-constraints",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "constrained-interfaces",
+      "query": "generic-constraints-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "feature": "interface-extensions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "constrained-interfaces",
+      "query": "interface-extensions-lex",
+      "ids": [
+        "lexical-scope"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "numeric-suffixes-scope",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "number",
+          "text": "42ul",
+          "scope": "constant.numeric.integer.decimal.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-hex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "hex",
+          "text": "0xFFu",
+          "scope": "constant.numeric.integer.hexadecimal.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-bin",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "bin",
+          "text": "0b1010L",
+          "scope": "constant.numeric.integer.binary.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-exp",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "exp",
+          "text": "1e3",
+          "scope": "constant.numeric.float.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-signedExp",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "signedExp",
+          "text": "2.5E-2F",
+          "scope": "constant.numeric.float.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-native",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "native",
+          "text": "4n",
+          "scope": "constant.numeric.integer.decimal.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-unsignedNative",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "unsignedNative",
+          "text": "5UN",
+          "scope": "constant.numeric.integer.decimal.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "numeric-suffixes",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-spellings",
+      "query": "lex-dbl",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "dbl",
+          "text": "6d",
+          "scope": "constant.numeric.float.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "booleans",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "booleans-scope",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "bool",
+          "text": "true",
+          "scope": "storage.modifier.literal.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "type-inference",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "type-inference-scope",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "infer",
+          "text": "var",
+          "scope": "storage.modifier.declaration.variable.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "arrays",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-arrays",
+      "query": "arrays-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "[",
+          "scope": "punctuation.section.group.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "pointers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-pointers",
+      "query": "pointers-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "*",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "references",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-references",
+      "query": "references-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "&",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "readonly-references",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-readonly-references",
+      "query": "readonly-references-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "readonly",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "unique-handles",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-unique-handles",
+      "query": "unique-handles-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "unique",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "shared-handles",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-shared-handles",
+      "query": "shared-handles-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "shared",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "weak-handles",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-weak-handles",
+      "query": "weak-handles-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "weak",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "storage",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-storage",
+      "query": "storage-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "storage",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "pin",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "type-pin",
+      "query": "pin-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "form",
+          "text": "pin",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "primitive-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "primitive-types",
+      "query": "clong-scope",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "clong",
+          "text": "clong",
+          "scope": "storage.modifier.base-types.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "structs",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "structs-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "item",
+          "text": "Item",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "interfaces",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "interfaces-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "iface",
+          "text": "IRead",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "virtual-dispatch",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "virtual-dispatch-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "override",
+          "text": "Get",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "static-members",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "static-members-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "static",
+          "text": "static",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "indexers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "hierarchy-members",
+      "query": "indexers-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "index",
+          "text": "this",
+          "scope": "storage.modifier.expression.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "overloads",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "generic-callables",
+      "query": "overloads-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "overload",
+          "text": "Pick",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "allocator-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "allocator-types-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "heap",
+          "text": "Heap",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "allocator-allocation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "allocator-allocation-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "plus",
+          "text": "Heap",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "allocator-deallocation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "allocator-deallocation-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "minus",
+          "text": "Heap",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "context-constructors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "context-constructors-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "ctx",
+          "text": "Value",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "constructors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "constructors-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "ctor",
+          "text": "Value",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "constructor-delegation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "constructor-delegation-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "delegate",
+          "text": "this",
+          "scope": "storage.modifier.expression.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "destructors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "destructors-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "dtor",
+          "text": "Value",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "custom-allocation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "custom-allocation-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "new",
+          "text": "new",
+          "scope": "storage.modifier.value-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "explicit-delete",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocator-lifecycle",
+      "query": "explicit-delete-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "delete",
+          "text": "delete",
+          "scope": "storage.modifier.lifetime.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "operator-overloads",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "user-operators",
+      "query": "operator-overloads-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "op",
+          "text": "+",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "implicit-conversions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "user-operators",
+      "query": "implicit-conversions-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "implicit",
+          "text": "implicit",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "explicit-conversions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "user-operators",
+      "query": "explicit-conversions-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "explicit",
+          "text": "explicit",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "async-functions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "async-functions-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "async",
+          "text": "async",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "task-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "task-types-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "task",
+          "text": "Result",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "resolve-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "resolve-operators-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "resolve",
+          "text": "resolve",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "reject-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "reject-operators-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "reject",
+          "text": "reject",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "await-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "await-operators-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "awaiter",
+          "text": "await",
+          "scope": "storage.modifier.value-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "await-expressions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "await-expressions-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "await",
+          "text": "await",
+          "scope": "storage.modifier.value-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "move-semantics",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "move-semantics-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "move",
+          "text": "move",
+          "scope": "storage.modifier.value-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "typed-exceptions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "async-exceptions",
+      "query": "typed-exceptions-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "catch",
+          "text": "catch",
+          "scope": "storage.modifier.control.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "using-declarations",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "using-declarations-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "using",
+          "text": "using",
+          "scope": "storage.modifier.declaration.using.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "heap-arrays",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "heap-arrays-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "heap",
+          "text": "new",
+          "scope": "storage.modifier.value-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "atomic-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "atomic-types-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "atomic",
+          "text": "atomic",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "swap",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "swap-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "swap",
+          "text": "<->",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "compare-exchange",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "compare-exchange-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "cas",
+          "text": "-->",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "layout-intrinsics",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "layout-intrinsics-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "layout",
+          "text": "offsetof",
+          "scope": "storage.modifier.expression.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "enums",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "enums-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "enum",
+          "text": "State",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "enum-members",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "enum-members-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "enumMember",
+          "text": "Ready",
+          "scope": "variable.other.enummember.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "thread-local-storage",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "thread-local-storage-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "tls",
+          "text": "threadlocal",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "access-modifiers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "access-modifiers-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "protected",
+          "text": "protected",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "extern-declarations",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "extern-declarations-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "externkw",
+          "text": "extern",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "export-declarations",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "export-declarations-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "exportkw",
+          "text": "export",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "switch-statements",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "switch-statements-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "switch",
+          "text": "switch",
+          "scope": "storage.modifier.control.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "function-values",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "function-values-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "valueType",
+          "text": "function",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "loops",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "loops-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "for",
+          "text": "for",
+          "scope": "storage.modifier.control.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "namespaces",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "imports-and-profiles",
+      "query": "namespaces-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "namespace",
+          "text": "Canvas",
+          "scope": "entity.name.namespace.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "imports",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "imports-and-profiles",
+      "query": "imports-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "using",
+          "text": "using",
+          "scope": "storage.modifier.declaration.using.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "aliases",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "imports-and-profiles",
+      "query": "aliases-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "alias",
+          "text": "P",
+          "scope": "entity.name.alias.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "weak-lock",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "weak-lock-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "lock",
+          "text": "lock",
+          "scope": "storage.modifier.value-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "raw-malloc",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "raw-malloc-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "malloc",
+          "text": "malloc",
+          "scope": "storage.modifier.lifetime.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "raw-calloc",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "raw-calloc-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "calloc",
+          "text": "calloc",
+          "scope": "storage.modifier.lifetime.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "raw-free",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "raw-free-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "free",
+          "text": "free",
+          "scope": "storage.modifier.lifetime.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "explicit-destruction",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "explicit-destruction-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "destruct",
+          "text": "destruct",
+          "scope": "storage.modifier.lifetime.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "null-literals",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "null-literals-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "null",
+          "text": "null",
+          "scope": "storage.modifier.literal.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "pointer-dereference",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "pointer-dereference-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "deref",
+          "text": "*",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "synthetic-members",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "lifetime-intrinsics",
+      "query": "synthetic-members-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "getlen",
+          "text": "GetLength",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "property-accessors",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "property-accessors-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "getter",
+          "text": "get",
+          "scope": "storage.modifier.expression.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "address-of",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "address-of-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "addrof",
+          "text": "&",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "arithmetic-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "arithmetic-operators-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "times",
+          "text": "*",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "bitwise-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "bitwise-operators-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "shift",
+          "text": "<<",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "logical-operators",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "logical-operators-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "logical",
+          "text": "&&",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "compound-assignments",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "compound-assignments-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "compound",
+          "text": "+=",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "increments",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "increments-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "dec",
+          "text": "--",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "interface-inheritance",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "constrained-interfaces",
+      "query": "interface-inheritance-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "base",
+          "text": "Reader",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "generic-constraints",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "constrained-interfaces",
+      "query": "generic-constraints-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "constraint",
+          "text": "Reader",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "interface-extensions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "constrained-interfaces",
+      "query": "interface-extensions-lex",
+      "assertions": [
+        {
+          "id": "lexical-scope",
+          "kind": "lexical",
+          "at": "extthis",
+          "text": "this",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "shadowing",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "nested-shadow-services",
+      "query": "inner-name",
+      "assertions": [
+        {
+          "id": "inner-declaration-scope",
+          "kind": "lexical",
+          "at": "inner",
+          "text": "x",
+          "scope": "variable.other.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "shadowing",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "nested-shadow-services",
+      "query": "outer-name",
+      "assertions": [
+        {
+          "id": "outer-declaration-scope",
+          "kind": "lexical",
+          "at": "outer",
+          "text": "x",
+          "scope": "variable.other.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "unicode-characters",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "unicode-characters-scope",
+      "assertions": [
+        {
+          "id": "quoted-delimiter",
+          "kind": "literalDelimiter",
+          "at": "char",
+          "quote": "'",
+          "scope": "string.quoted.single.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "strings",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "literal-expressions",
+      "query": "strings-scope",
+      "assertions": [
+        {
+          "id": "quoted-delimiter",
+          "kind": "literalDelimiter",
+          "at": "string",
+          "quote": "\"",
+          "scope": "string.quoted.double.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "inheritance",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "transitive-base-services",
+      "query": "scope",
+      "assertions": [
+        {
+          "id": "lexical-role",
+          "kind": "lexical",
+          "at": "base",
+          "text": "Root",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "properties",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "property-slot-services",
+      "query": "getter-scope",
+      "assertions": [
+        {
+          "id": "lexical-role",
+          "kind": "lexical",
+          "at": "getter",
+          "text": "get",
+          "scope": "storage.modifier.expression.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "generic-interfaces",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "closed-interface-services",
+      "query": "scope",
+      "assertions": [
+        {
+          "id": "lexical-role",
+          "kind": "lexical",
+          "at": "decl",
+          "text": "Reader",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "stack-arrays",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "storage-operations",
+      "query": "stack-arrays-lex",
+      "assertions": [
+        {
+          "id": "stack-extent-delimiter",
+          "kind": "lexical",
+          "at": "bracket",
+          "text": "[",
+          "scope": "punctuation.section.group.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "free-functions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "nominal-result-navigation",
+      "query": "lexical-free-functions",
+      "assertions": [
+        {
+          "id": "declaration-site-scope",
+          "kind": "lexical",
+          "at": "make.start",
+          "text": "Make",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "locals",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "locals-scope",
+      "assertions": [
+        {
+          "id": "declaration-site-scope",
+          "kind": "lexical",
+          "at": "local-type",
+          "text": "Data",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "parameters",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "parameters-scope",
+      "assertions": [
+        {
+          "id": "declaration-site-scope",
+          "kind": "lexical",
+          "at": "parameter-type",
+          "text": "Data",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "constants",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "bindings-and-scope",
+      "query": "constants-scope",
+      "assertions": [
+        {
+          "id": "declaration-site-scope",
+          "kind": "lexical",
+          "at": "const-key",
+          "text": "const",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "instance-fields",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "instance-fields-lex",
+      "assertions": [
+        {
+          "id": "field-type",
+          "kind": "lexical",
+          "at": "fieldtype",
+          "text": "int",
+          "scope": "storage.modifier.base-types.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "positional-construction",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "expressions-and-accessors",
+      "query": "lexical-positional-construction",
+      "assertions": [
+        {
+          "id": "declaration-site-scope",
+          "kind": "lexical",
+          "at": "construct",
+          "text": "Measure",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "lambda-captures",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "declarations-and-control-flow",
+      "query": "lambda-captures-lex",
+      "assertions": [
+        {
+          "id": "capturing-arrow",
+          "kind": "lexical",
+          "at": "arrow",
+          "text": "=>",
+          "scope": "keyword.operator.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "allocator-fields",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "allocation-protocol-services",
+      "query": "allocator-field-modifier",
+      "assertions": [
+        {
+          "id": "field-declaration-modifier",
+          "kind": "lexical",
+          "at": "allocation-field-key",
+          "text": "allocator",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "documentation",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "project-documentation-services",
+      "query": "comment-prefix",
+      "assertions": [
+        {
+          "id": "attached-doc-trivia",
+          "kind": "lexicalTrivia",
+          "at": "access",
+          "marker": "doc",
+          "text": "//",
+          "scope": "comment.line.double-slash.xenon",
+          "trivia": "documentation"
+        }
+      ]
+    },
+    {
+      "feature": "conditional-source",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "project-conditional-services",
+      "query": "directive",
+      "assertions": [
+        {
+          "id": "compiler-directive",
+          "kind": "lexicalTrivia",
+          "at": "live",
+          "marker": "directive",
+          "text": "#if",
+          "scope": "keyword.control.directive.xenon",
+          "trivia": "directive"
+        }
+      ]
+    },
+    {
+      "feature": "binary-libraries",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "binary-library",
+      "query": "import",
+      "assertions": [
+        {
+          "id": "library-import",
+          "kind": "lexical",
+          "at": "import",
+          "text": "using",
+          "scope": "storage.modifier.declaration.using.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "extensions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "extension-word",
+      "assertions": [
+        {
+          "at": "extensionWord",
+          "id": "lexical-token",
+          "kind": "lexical",
+          "text": "this",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "generic-types",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "generic-type-name",
+      "assertions": [
+        {
+          "at": "box",
+          "id": "lexical-token",
+          "kind": "lexical",
+          "text": "Box",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "templates",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "template-word",
+      "assertions": [
+        {
+          "at": "templateWord",
+          "id": "lexical-token",
+          "kind": "lexical",
+          "text": "template",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "function-pointers",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "pointer-word",
+      "assertions": [
+        {
+          "at": "pointerWord",
+          "id": "lexical-token",
+          "kind": "lexical",
+          "text": "function",
+          "scope": "storage.modifier.type-forming.xenon"
+        }
+      ]
+    },
+    {
+      "feature": "generic-functions",
+      "capability": "lexical",
+      "layer": "lexical",
+      "fixture": "callable-projections",
+      "query": "generic-function-parameter",
+      "assertions": [
+        {
+          "at": "param",
+          "id": "lexical-token",
+          "kind": "lexical",
+          "text": "T",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    }
+  ]
+}

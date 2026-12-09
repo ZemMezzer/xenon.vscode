@@ -1,0 +1,1482 @@
+{
+  "allocation-protocol-services": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "allocator-field-modifier",
+          "at": "allocation-field-key",
+          "text": "allocator",
+          "scope": "storage.modifier.declaration.xenon"
+        }
+      ]
+    }
+  ],
+  "allocator-lifecycle": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "allocator-types-lex",
+          "at": "heap",
+          "text": "Heap",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "allocator-types"
+          ]
+        },
+        {
+          "id": "allocator-allocation-lex",
+          "at": "plus",
+          "text": "Heap",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "allocator-allocation"
+          ]
+        },
+        {
+          "id": "allocator-deallocation-lex",
+          "at": "minus",
+          "text": "Heap",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "allocator-deallocation"
+          ]
+        },
+        {
+          "id": "context-constructors-lex",
+          "at": "ctx",
+          "text": "Value",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "context-constructors"
+          ]
+        },
+        {
+          "id": "allocator-fields-lex",
+          "at": "field-key",
+          "text": "allocator",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "allocator-fields"
+          ]
+        },
+        {
+          "id": "constructors-lex",
+          "at": "ctor",
+          "text": "Value",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "constructors"
+          ]
+        },
+        {
+          "id": "constructor-delegation-lex",
+          "at": "delegate",
+          "text": "this",
+          "scope": "storage.modifier.expression.xenon",
+          "features": [
+            "constructor-delegation"
+          ]
+        },
+        {
+          "id": "destructors-lex",
+          "at": "dtor",
+          "text": "Value",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "destructors"
+          ]
+        },
+        {
+          "id": "custom-allocation-lex",
+          "at": "new",
+          "text": "new",
+          "scope": "storage.modifier.value-forming.xenon",
+          "features": [
+            "custom-allocation"
+          ]
+        },
+        {
+          "id": "explicit-delete-lex",
+          "at": "delete",
+          "text": "delete",
+          "scope": "storage.modifier.lifetime.xenon",
+          "features": [
+            "explicit-delete"
+          ]
+        }
+      ]
+    }
+  ],
+  "async-exceptions": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "async-functions-lex",
+          "at": "async",
+          "text": "async",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "async-functions"
+          ]
+        },
+        {
+          "id": "task-types-lex",
+          "at": "task",
+          "text": "Result",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "task-types"
+          ]
+        },
+        {
+          "id": "resolve-operators-lex",
+          "at": "resolve",
+          "text": "resolve",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "resolve-operators"
+          ]
+        },
+        {
+          "id": "reject-operators-lex",
+          "at": "reject",
+          "text": "reject",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "reject-operators"
+          ]
+        },
+        {
+          "id": "await-operators-lex",
+          "at": "awaiter",
+          "text": "await",
+          "scope": "storage.modifier.value-forming.xenon",
+          "features": [
+            "await-operators"
+          ]
+        },
+        {
+          "id": "await-expressions-lex",
+          "at": "await",
+          "text": "await",
+          "scope": "storage.modifier.value-forming.xenon",
+          "features": [
+            "await-expressions"
+          ]
+        },
+        {
+          "id": "move-semantics-lex",
+          "at": "move",
+          "text": "move",
+          "scope": "storage.modifier.value-forming.xenon",
+          "features": [
+            "move-semantics"
+          ]
+        },
+        {
+          "id": "typed-exceptions-lex",
+          "at": "catch",
+          "text": "catch",
+          "scope": "storage.modifier.control.xenon",
+          "features": [
+            "typed-exceptions"
+          ]
+        }
+      ]
+    }
+  ],
+  "binary-library": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "import",
+          "at": "import",
+          "text": "using",
+          "scope": "storage.modifier.declaration.using.xenon",
+          "features": [
+            "binary-libraries"
+          ]
+        }
+      ]
+    }
+  ],
+  "bindings-and-scope": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "locals-scope",
+          "at": "local-type",
+          "text": "Data",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "locals"
+          ]
+        },
+        {
+          "id": "parameters-scope",
+          "at": "parameter-type",
+          "text": "Data",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "parameters"
+          ]
+        },
+        {
+          "id": "type-inference-scope",
+          "at": "infer",
+          "text": "var",
+          "scope": "storage.modifier.declaration.variable.xenon",
+          "features": [
+            "type-inference"
+          ]
+        },
+        {
+          "id": "shadowing-scope",
+          "at": "inner-type",
+          "text": "Data",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "shadowing"
+          ]
+        },
+        {
+          "id": "constants-scope",
+          "at": "const-key",
+          "text": "const",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "constants"
+          ]
+        }
+      ]
+    }
+  ],
+  "callable-projections": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "template-word",
+          "at": "templateWord",
+          "text": "template",
+          "scope": "storage.modifier.declaration.xenon"
+        },
+        {
+          "id": "extension-word",
+          "at": "extensionWord",
+          "text": "this",
+          "scope": "storage.modifier.declaration.xenon"
+        },
+        {
+          "id": "pointer-word",
+          "at": "pointerWord",
+          "text": "function",
+          "scope": "storage.modifier.type-forming.xenon"
+        },
+        {
+          "id": "generic-type-name",
+          "at": "box",
+          "text": "Box",
+          "scope": "entity.name.type.xenon"
+        },
+        {
+          "id": "generic-function-parameter",
+          "at": "param",
+          "text": "T",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    }
+  ],
+  "closed-interface-services": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "scope",
+          "at": "decl",
+          "text": "Reader",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    }
+  ],
+  "constrained-interfaces": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "generic-interfaces-lex",
+          "at": "interfaceKW",
+          "text": "interface",
+          "scope": "storage.modifier.declaration.type.xenon",
+          "features": [
+            "generic-interfaces"
+          ]
+        },
+        {
+          "id": "interface-inheritance-lex",
+          "at": "base",
+          "text": "Reader",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "interface-inheritance"
+          ]
+        },
+        {
+          "id": "generic-constraints-lex",
+          "at": "constraint",
+          "text": "Reader",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "generic-constraints"
+          ]
+        },
+        {
+          "id": "interface-extensions-lex",
+          "at": "extthis",
+          "text": "this",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "interface-extensions"
+          ]
+        }
+      ]
+    }
+  ],
+  "declarations-and-control-flow": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "enums-lex",
+          "at": "enum",
+          "text": "State",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "enums"
+          ]
+        },
+        {
+          "id": "enum-members-lex",
+          "at": "enumMember",
+          "text": "Ready",
+          "scope": "variable.other.enummember.xenon",
+          "features": [
+            "enum-members"
+          ]
+        },
+        {
+          "id": "thread-local-storage-lex",
+          "at": "tls",
+          "text": "threadlocal",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "thread-local-storage"
+          ]
+        },
+        {
+          "id": "access-modifiers-lex",
+          "at": "protected",
+          "text": "protected",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "access-modifiers"
+          ]
+        },
+        {
+          "id": "extern-declarations-lex",
+          "at": "externkw",
+          "text": "extern",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "extern-declarations"
+          ]
+        },
+        {
+          "id": "export-declarations-lex",
+          "at": "exportkw",
+          "text": "export",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "export-declarations"
+          ]
+        },
+        {
+          "id": "switch-statements-lex",
+          "at": "switch",
+          "text": "switch",
+          "scope": "storage.modifier.control.xenon",
+          "features": [
+            "switch-statements"
+          ]
+        },
+        {
+          "id": "function-values-lex",
+          "at": "valueType",
+          "text": "function",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "function-values"
+          ]
+        },
+        {
+          "id": "lambda-captures-lex",
+          "at": "arrow",
+          "text": "=>",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "lambda-captures"
+          ]
+        },
+        {
+          "id": "loops-lex",
+          "at": "for",
+          "text": "for",
+          "scope": "storage.modifier.control.xenon",
+          "features": [
+            "loops"
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions-and-accessors": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "instance-fields-lex",
+          "at": "fieldtype",
+          "text": "int",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "instance-fields"
+          ]
+        },
+        {
+          "id": "property-accessors-lex",
+          "at": "getter",
+          "text": "get",
+          "scope": "storage.modifier.expression.xenon",
+          "features": [
+            "property-accessors"
+          ]
+        },
+        {
+          "id": "positional-construction-lex",
+          "at": "measure",
+          "text": "Measure",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "positional-construction"
+          ]
+        },
+        {
+          "id": "address-of-lex",
+          "at": "addrof",
+          "text": "&",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "address-of"
+          ]
+        },
+        {
+          "id": "arithmetic-operators-lex",
+          "at": "times",
+          "text": "*",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "arithmetic-operators"
+          ]
+        },
+        {
+          "id": "bitwise-operators-lex",
+          "at": "shift",
+          "text": "<<",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "bitwise-operators"
+          ]
+        },
+        {
+          "id": "logical-operators-lex",
+          "at": "logical",
+          "text": "&&",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "logical-operators"
+          ]
+        },
+        {
+          "id": "compound-assignments-lex",
+          "at": "compound",
+          "text": "+=",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "compound-assignments"
+          ]
+        },
+        {
+          "id": "increments-lex",
+          "at": "dec",
+          "text": "--",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "increments"
+          ]
+        },
+        {
+          "id": "lexical-positional-construction",
+          "at": "construct",
+          "text": "Measure",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    }
+  ],
+  "generic-callables": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "overloads-lex",
+          "at": "overload",
+          "text": "Pick",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "overloads"
+          ]
+        },
+        {
+          "id": "extensions-lex",
+          "at": "this",
+          "text": "this",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "extensions"
+          ]
+        },
+        {
+          "id": "generic-types-lex",
+          "at": "generic-kw",
+          "text": "struct",
+          "scope": "storage.modifier.declaration.type.xenon",
+          "features": [
+            "generic-types"
+          ]
+        },
+        {
+          "id": "templates-lex",
+          "at": "template-kw",
+          "text": "template",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "templates"
+          ]
+        },
+        {
+          "id": "function-pointers-lex",
+          "at": "fun-key",
+          "text": "function",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "function-pointers"
+          ]
+        },
+        {
+          "id": "generic-functions-lex",
+          "at": "where",
+          "text": "where",
+          "scope": "storage.modifier.declaration.constraint.xenon",
+          "features": [
+            "generic-functions"
+          ]
+        }
+      ]
+    }
+  ],
+  "hierarchy-members": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "structs-lex",
+          "at": "item",
+          "text": "Item",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "structs"
+          ]
+        },
+        {
+          "id": "interfaces-lex",
+          "at": "iface",
+          "text": "IRead",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "interfaces"
+          ]
+        },
+        {
+          "id": "inheritance-lex",
+          "at": "base",
+          "text": "Base",
+          "scope": "entity.name.type.xenon",
+          "features": [
+            "inheritance"
+          ]
+        },
+        {
+          "id": "virtual-dispatch-lex",
+          "at": "override",
+          "text": "Get",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "virtual-dispatch"
+          ]
+        },
+        {
+          "id": "properties-lex",
+          "at": "getter",
+          "text": "get",
+          "scope": "storage.modifier.expression.xenon",
+          "features": [
+            "properties"
+          ]
+        },
+        {
+          "id": "static-members-lex",
+          "at": "static",
+          "text": "static",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "static-members"
+          ]
+        },
+        {
+          "id": "indexers-lex",
+          "at": "index",
+          "text": "this",
+          "scope": "storage.modifier.expression.xenon",
+          "features": [
+            "indexers"
+          ]
+        }
+      ]
+    }
+  ],
+  "imports-and-profiles": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "namespaces-lex",
+          "at": "namespace",
+          "text": "Canvas",
+          "scope": "entity.name.namespace.xenon",
+          "features": [
+            "namespaces"
+          ]
+        },
+        {
+          "id": "imports-lex",
+          "at": "using",
+          "text": "using",
+          "scope": "storage.modifier.declaration.using.xenon",
+          "features": [
+            "imports"
+          ]
+        },
+        {
+          "id": "aliases-lex",
+          "at": "alias",
+          "text": "P",
+          "scope": "entity.name.alias.xenon",
+          "features": [
+            "aliases"
+          ]
+        },
+        {
+          "id": "conditional-source-lex",
+          "at": "if",
+          "text": "#if",
+          "scope": "keyword.control.directive.xenon",
+          "features": [
+            "conditional-source"
+          ]
+        },
+        {
+          "id": "documentation-lex",
+          "at": "doc",
+          "text": "//",
+          "scope": "comment.line.double-slash.xenon",
+          "features": [
+            "documentation"
+          ]
+        }
+      ]
+    }
+  ],
+  "lifetime-intrinsics": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "weak-lock-lex",
+          "at": "lock",
+          "text": "lock",
+          "scope": "storage.modifier.value-forming.xenon",
+          "features": [
+            "weak-lock"
+          ]
+        },
+        {
+          "id": "raw-malloc-lex",
+          "at": "malloc",
+          "text": "malloc",
+          "scope": "storage.modifier.lifetime.xenon",
+          "features": [
+            "raw-malloc"
+          ]
+        },
+        {
+          "id": "raw-calloc-lex",
+          "at": "calloc",
+          "text": "calloc",
+          "scope": "storage.modifier.lifetime.xenon",
+          "features": [
+            "raw-calloc"
+          ]
+        },
+        {
+          "id": "raw-free-lex",
+          "at": "free",
+          "text": "free",
+          "scope": "storage.modifier.lifetime.xenon",
+          "features": [
+            "raw-free"
+          ]
+        },
+        {
+          "id": "explicit-destruction-lex",
+          "at": "destruct",
+          "text": "destruct",
+          "scope": "storage.modifier.lifetime.xenon",
+          "features": [
+            "explicit-destruction"
+          ]
+        },
+        {
+          "id": "null-literals-lex",
+          "at": "null",
+          "text": "null",
+          "scope": "storage.modifier.literal.xenon",
+          "features": [
+            "null-literals"
+          ]
+        },
+        {
+          "id": "pointer-dereference-lex",
+          "at": "deref",
+          "text": "*",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "pointer-dereference"
+          ]
+        },
+        {
+          "id": "synthetic-members-lex",
+          "at": "getlen",
+          "text": "GetLength",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "synthetic-members"
+          ]
+        }
+      ]
+    }
+  ],
+  "literal-expressions": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "numeric-suffixes-scope",
+          "at": "number",
+          "text": "42ul",
+          "scope": "constant.numeric.integer.decimal.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "unicode-characters-scope",
+          "at": "char",
+          "text": "'",
+          "scope": "string.quoted.single.xenon",
+          "features": [
+            "unicode-characters"
+          ]
+        },
+        {
+          "id": "strings-scope",
+          "at": "string",
+          "text": "\"",
+          "scope": "string.quoted.double.xenon",
+          "features": [
+            "strings"
+          ]
+        },
+        {
+          "id": "booleans-scope",
+          "at": "bool",
+          "text": "true",
+          "scope": "storage.modifier.literal.xenon",
+          "features": [
+            "booleans"
+          ]
+        }
+      ]
+    }
+  ],
+  "literal-spellings": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "lex-hex",
+          "at": "hex",
+          "text": "0xFFu",
+          "scope": "constant.numeric.integer.hexadecimal.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "lex-bin",
+          "at": "bin",
+          "text": "0b1010L",
+          "scope": "constant.numeric.integer.binary.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "lex-exp",
+          "at": "exp",
+          "text": "1e3",
+          "scope": "constant.numeric.float.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "lex-signedExp",
+          "at": "signedExp",
+          "text": "2.5E-2F",
+          "scope": "constant.numeric.float.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "lex-native",
+          "at": "native",
+          "text": "4n",
+          "scope": "constant.numeric.integer.decimal.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "lex-unsignedNative",
+          "at": "unsignedNative",
+          "text": "5UN",
+          "scope": "constant.numeric.integer.decimal.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "lex-dbl",
+          "at": "dbl",
+          "text": "6d",
+          "scope": "constant.numeric.float.xenon",
+          "features": [
+            "numeric-suffixes"
+          ]
+        },
+        {
+          "id": "lex-char-escape",
+          "at": "char-escape",
+          "text": "\\n",
+          "scope": "constant.character.escape.xenon",
+          "features": [
+            "unicode-characters"
+          ]
+        },
+        {
+          "id": "lex-str-escape",
+          "at": "str-escape",
+          "text": "\\t",
+          "scope": "constant.character.escape.xenon",
+          "features": [
+            "strings"
+          ]
+        }
+      ]
+    }
+  ],
+  "nested-shadow-services": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "outer-name",
+          "at": "outer",
+          "text": "x",
+          "scope": "variable.other.declaration.xenon"
+        },
+        {
+          "id": "inner-name",
+          "at": "inner",
+          "text": "x",
+          "scope": "variable.other.declaration.xenon"
+        }
+      ]
+    }
+  ],
+  "nominal-result-navigation": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "lexical-free-functions",
+          "at": "make.start",
+          "text": "Make",
+          "scope": "entity.name.function.xenon"
+        }
+      ]
+    }
+  ],
+  "primitive-types": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "bool-scope",
+          "at": "bool",
+          "text": "bool",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "byte-scope",
+          "at": "byte",
+          "text": "byte",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "char-scope",
+          "at": "char",
+          "text": "char",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "sbyte-scope",
+          "at": "sbyte",
+          "text": "sbyte",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "short-scope",
+          "at": "short",
+          "text": "short",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "ushort-scope",
+          "at": "ushort",
+          "text": "ushort",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "int-scope",
+          "at": "int",
+          "text": "int",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "uint-scope",
+          "at": "uint",
+          "text": "uint",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "long-scope",
+          "at": "long",
+          "text": "long",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "ulong-scope",
+          "at": "ulong",
+          "text": "ulong",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "float-scope",
+          "at": "float",
+          "text": "float",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "double-scope",
+          "at": "double",
+          "text": "double",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "nint-scope",
+          "at": "nint",
+          "text": "nint",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "nuint-scope",
+          "at": "nuint",
+          "text": "nuint",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "clong-scope",
+          "at": "clong",
+          "text": "clong",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        },
+        {
+          "id": "culong-scope",
+          "at": "culong",
+          "text": "culong",
+          "scope": "storage.modifier.base-types.xenon",
+          "features": [
+            "primitive-types"
+          ]
+        }
+      ]
+    }
+  ],
+  "project-conditional-services": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "directive",
+          "at": "directive",
+          "text": "#if",
+          "scope": "keyword.control.directive.xenon"
+        }
+      ]
+    }
+  ],
+  "project-documentation-services": [
+    {
+      "step": 0,
+      "file": "catalog.xe",
+      "checks": [
+        {
+          "id": "comment-prefix",
+          "at": "doc",
+          "text": "//",
+          "scope": "comment.line.double-slash.xenon"
+        }
+      ]
+    }
+  ],
+  "property-slot-services": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "getter-scope",
+          "at": "getter",
+          "text": "get",
+          "scope": "storage.modifier.expression.xenon"
+        }
+      ]
+    }
+  ],
+  "public-api": [
+    {
+      "step": 3,
+      "file": "Core/src/lib.xe",
+      "checks": [
+        {
+          "id": "function-name",
+          "at": "decl",
+          "text": "Twice",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "free-functions"
+          ]
+        }
+      ]
+    }
+  ],
+  "storage-operations": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "using-declarations-lex",
+          "at": "using",
+          "text": "using",
+          "scope": "storage.modifier.declaration.using.xenon",
+          "features": [
+            "using-declarations"
+          ]
+        },
+        {
+          "id": "borrow-checking-lex",
+          "at": "borrow-return",
+          "text": "&",
+          "scope": "keyword.operator.xenon"
+        },
+        {
+          "id": "lifetime-analysis-lex",
+          "at": "pointer-return",
+          "text": "*",
+          "scope": "keyword.operator.xenon"
+        },
+        {
+          "id": "stack-arrays-lex",
+          "at": "bracket",
+          "text": "[",
+          "scope": "punctuation.section.group.xenon",
+          "features": [
+            "stack-arrays"
+          ]
+        },
+        {
+          "id": "heap-arrays-lex",
+          "at": "heap",
+          "text": "new",
+          "scope": "storage.modifier.value-forming.xenon",
+          "features": [
+            "heap-arrays"
+          ]
+        },
+        {
+          "id": "atomic-types-lex",
+          "at": "atomic",
+          "text": "atomic",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "atomic-types"
+          ]
+        },
+        {
+          "id": "swap-lex",
+          "at": "swap",
+          "text": "<->",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "swap"
+          ]
+        },
+        {
+          "id": "compare-exchange-lex",
+          "at": "cas",
+          "text": "-->",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "compare-exchange"
+          ]
+        },
+        {
+          "id": "layout-intrinsics-lex",
+          "at": "layout",
+          "text": "offsetof",
+          "scope": "storage.modifier.expression.xenon",
+          "features": [
+            "layout-intrinsics"
+          ]
+        }
+      ]
+    }
+  ],
+  "transitive-base-services": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "scope",
+          "at": "base",
+          "text": "Root",
+          "scope": "entity.name.type.xenon"
+        }
+      ]
+    }
+  ],
+  "type-arrays": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "arrays-lex",
+          "at": "form",
+          "text": "[",
+          "scope": "punctuation.section.group.xenon",
+          "features": [
+            "arrays"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-pin": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "pin-lex",
+          "at": "form",
+          "text": "pin",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "pin"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-pointers": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "pointers-lex",
+          "at": "form",
+          "text": "*",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "pointers"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-readonly-references": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "readonly-references-lex",
+          "at": "form",
+          "text": "readonly",
+          "scope": "storage.modifier.declaration.xenon",
+          "features": [
+            "readonly-references"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-references": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "references-lex",
+          "at": "form",
+          "text": "&",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "references"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-shared-handles": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "shared-handles-lex",
+          "at": "form",
+          "text": "shared",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "shared-handles"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-storage": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "storage-lex",
+          "at": "form",
+          "text": "storage",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "storage"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-unique-handles": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "unique-handles-lex",
+          "at": "form",
+          "text": "unique",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "unique-handles"
+          ]
+        }
+      ]
+    }
+  ],
+  "type-weak-handles": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "weak-handles-lex",
+          "at": "form",
+          "text": "weak",
+          "scope": "storage.modifier.type-forming.xenon",
+          "features": [
+            "weak-handles"
+          ]
+        }
+      ]
+    }
+  ],
+  "user-operators": [
+    {
+      "step": 0,
+      "file": "main.xe",
+      "checks": [
+        {
+          "id": "operator-overloads-lex",
+          "at": "op",
+          "text": "+",
+          "scope": "keyword.operator.xenon",
+          "features": [
+            "operator-overloads"
+          ]
+        },
+        {
+          "id": "implicit-conversions-lex",
+          "at": "implicit",
+          "text": "implicit",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "implicit-conversions"
+          ]
+        },
+        {
+          "id": "explicit-conversions-lex",
+          "at": "explicit",
+          "text": "explicit",
+          "scope": "entity.name.function.xenon",
+          "features": [
+            "explicit-conversions"
+          ]
+        }
+      ]
+    }
+  ]
+}
