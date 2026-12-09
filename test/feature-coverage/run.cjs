@@ -1,5 +1,6 @@
 const { spawnSync } = require("node:child_process");
-const { mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
+const { mkdtempSync, readFileSync, writeFileSync } = require("node:fs");
+const { rm } = require("node:fs/promises");
 const { dirname, join, resolve } = require("node:path");
 const { runTests } = require("@vscode/test-electron");
 
@@ -21,7 +22,8 @@ async function run(journal) {
         launchArgs: [scenario.directory, "--disable-extensions", "--disable-workspace-trust", "--user-data-dir", profile],
       });
     } finally {
-      rmSync(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 });
+      // VS Code helpers on Windows can briefly hold files after the host exits.
+      await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 250 });
     }
     const result = JSON.parse(readFileSync(output, "utf8"));
     if (result.runId !== run.id || result.inputHash !== run.inputHash || result.fixture !== scenario.name)
