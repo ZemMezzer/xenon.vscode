@@ -15,6 +15,22 @@ function experiment(capability, assertion, actual) {
   return { contract, context, check: () => checkContract(contract, context) };
 }
 
+test("refusing an indexer rename requires the host error and the same compiler signature", () => {
+  const message = "The symbol has no safe user-editable identifier.";
+  const symbol = "Result this[int key]";
+  const response = { editorError: message };
+  const data = experiment("rename", { kind: "editorRenameRejected", message, symbol }, response);
+  data.context.anchors = [{ ...anchor, symbol }];
+  assert.equal(data.check().state, "PASS");
+  for (const other of [{ exception: "RenameException", message }, { wireError: { code: -32602, message } }]) {
+    data.context.actual = other;
+    assert.equal(data.check().state, "FAIL");
+  }
+  data.context.actual = response;
+  data.context.anchors[0].symbol = "bool this[bool key]";
+  assert.equal(data.check().state, "FAIL");
+});
+
 test("the right TextMate scope on another occurrence cannot confirm a compiler token", () => {
   const data = experiment("lexical", { kind: "lexical", text: "Value", scope: "entity.name.type.xenon" },
     { start: use.offset, text: "Value", scopes: ["source.xenon", "entity.name.type.xenon"] });

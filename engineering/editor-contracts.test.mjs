@@ -11,6 +11,45 @@ const { evaluate } = await coreModule("feature-coverage.mjs");
 const { expandLayerBindings } = await coreModule("coverage-layers.mjs");
 const { fixtureSites } = await coreModule("fixture-sites.mjs");
 
+test("the grammar root cannot satisfy or replace a feature-specific scope expectation", () => {
+  const name = "sample", query = "highlight", feature = "structs";
+  const scope = "entity.name.type.xenon";
+  const check = { id: query, method: "textmate", at: "decl", text: "Box", scope, features: [feature] };
+  const fixture = { files: { "main.xe": "struct /*@decl*/Box {}" }, steps: [{ file: "main.xe", queries: [
+    { id: "anchor", method: "compiler", at: "decl" }, check,
+  ] }] };
+  const binding = { fixture: name, query, capability: "lexical", layer: "lexical" };
+  const contract = { ...binding, feature, assertions: [{ id: "scope", kind: "lexical", at: "decl", text: "Box", scope }] };
+  const row = { id: feature, name: "Structs", anchors: [
+    { fixture: name, query: "anchor", node: "StructDeclaration", tokenKind: "IdentifierToken", spelling: "Box" },
+  ], requiredAssertions: [{ ...binding, ids: ["scope"] }] };
+  const managed = { [name]: { anchor: { nodes: ["StructDeclaration"], tokenKind: "IdentifierToken", spelling: "Box", tokenStart: 7 } } };
+  const actual = { text: "Box", start: 7, scopes: ["source.xenon", scope] };
+  const evaluate = () => evaluateEditor([row], { [name]: { fixture } }, managed, [contract],
+    { lexical: { [name + "#" + query]: actual } }).structs.lexical.state;
+  assert.equal(evaluate(), "PASS");
+  actual.scopes = ["source.xenon"];
+  assert.equal(evaluate(), "FAIL");
+  check.scope = "source.xenon";
+  assert.throws(evaluate, /Incomplete lexical assertion: sample#highlight/);
+});
+
+test("each feature on a shared TextMate probe has its own reviewed contract", () => {
+  const overlays = read(new URL("./textmate-fixtures.json", import.meta.url));
+  const { contracts } = editorCatalog();
+  function check(fixture, query) {
+    if ((query.features?.length ?? 0) < 2) return;
+    for (const feature of query.features)
+      assert.ok(contracts.some(c => c.layer === "lexical" && c.feature === feature && c.fixture === fixture &&
+        c.query === query.id && c.assertions.length), fixture + "#" + query.id + ": " + feature);
+  }
+  for (const [fixture, steps] of Object.entries(overlays))
+    for (const step of steps) for (const probe of step.checks) check(fixture, probe);
+  const control = contracts.find(c => c.layer === "lexical" && c.feature === "numeric-suffixes");
+  assert.throws(() => check(control.fixture, { id: control.query, features: [control.feature, "structs"] }),
+    /numeric-suffixes-scope: structs/);
+});
+
 test("missing editor evidence and a broken shared contract cannot pass editor validation", () => {
   const name = "struct-construction-services";
   const selected = row => row.fixture === name && row.query === "completion" && row.capability === "completion";
