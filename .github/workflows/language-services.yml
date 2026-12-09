@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   editor:
-    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@main
+    # Keep the reusable workflow and the compiler checkout on the same commit.
+    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@c0fcb0182f5d0dc548b547d32417d20c678bd289
     with:
-      compiler-ref: main
+      compiler-ref: c0fcb0182f5d0dc548b547d32417d20c678bd289
