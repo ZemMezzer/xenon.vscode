@@ -1,0 +1,67 @@
+name: Editor coverage exception review
+
+on:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  exceptions:
+    name: Review editor coverage exceptions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: extension
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Determine whether exception policy changed
+        id: policy
+        working-directory: extension
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pin=engineering/compiler-revision.txt
+          if git diff --quiet "$BASE...$HEAD" -- engineering/textmate-applicability.json \
+            engineering/xenon-contracts.mjs "$pin" .github/workflows/applicability-review.yml; then
+            echo 'review=false' >> "$GITHUB_OUTPUT"
+          else
+            result=$?
+            if [ "$result" -ne 1 ]; then exit "$result"; fi
+            # Run policy from the base branch's compiler even when the PR proposes a different checkout.
+            if git cat-file -e "$BASE:$pin"; then
+              revision=$(git show "$BASE:$pin" | tr -d '\r')
+            else
+              # Existing compiler policy for the first PR introducing the pin.
+              revision=d981062d744684d137cbca45b8449940d7c115ed
+            fi
+            [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+            echo "revision=$revision" >> "$GITHUB_OUTPUT"
+            echo 'review=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out trusted exception review policy
+        if: steps.policy.outputs.review == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ZemMezzer/xenon
+          ref: ${{ steps.policy.outputs.revision }}
+          path: policy
+          sparse-checkout: xenon/engineering/applicability-review.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Require review of the current pull request head
+        if: steps.policy.outputs.review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node policy/xenon/engineering/applicability-review.mjs "$GITHUB_REPOSITORY" "$PR_NUMBER" "$HEAD"

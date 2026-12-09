@@ -10,10 +10,125 @@ permissions:
 
 jobs:
   editor:
-    # Keep the reusable workflow and the compiler checkout on the same commit.
-    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@d981062d744684d137cbca45b8449940d7c115ed
-    with:
-      compiler-ref: d981062d744684d137cbca45b8449940d7c115ed
+    name: VS Code integration and coverage
+    runs-on: windows-2022
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 3
+    steps:
+      - name: Check out extension under test
+        uses: actions/checkout@v4
+        with:
+          path: extension
+          persist-credentials: false
+
+      - name: Read supported Xenon revision
+        id: pin
+        run: |
+          $pin = (Get-Content extension/engineering/compiler-revision.txt -Raw).Trim()
+          if ($pin -cnotmatch '^[a-f0-9]{40}$') { throw 'Expected a full compiler commit SHA' }
+          "revision=$pin" >> $env:GITHUB_OUTPUT
+
+      - name: Check out Xenon and its patched LLVM
+        uses: actions/checkout@v4
+        with:
+          repository: ZemMezzer/xenon
+          ref: ${{ steps.pin.outputs.revision }}
+          path: compiler
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.4xx'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Verify source revisions and record native build inputs
+        id: native
+        env:
+          EXPECTED_COMPILER: ${{ steps.pin.outputs.revision }}
+          EXPECTED_EXTENSION: ${{ github.sha }}
+        run: |
+          $compiler = git -C compiler rev-parse HEAD
+          $extension = git -C extension rev-parse HEAD
+          $locked = git -C compiler rev-parse HEAD:llvm/llvm-project
+          $llvm = git -C compiler/llvm/llvm-project rev-parse HEAD
+          if ($compiler -cne $env:EXPECTED_COMPILER -or $extension -cne $env:EXPECTED_EXTENSION -or
+              $llvm -cne $locked -or $llvm -cnotmatch '^[0-9a-f]{40}$') { throw 'Unexpected source revision' }
+          if (!$env:ImageOS -or !$env:ImageVersion) { throw 'Missing runner image identity' }
+          $cmake = (cmake --version)[0]
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $key = "$env:ImageOS-$env:ImageVersion-$($cmake -replace '^cmake version ', '')-$llvm"
+          "key=$key" >> $env:GITHUB_OUTPUT
+
+      - name: Restore patched LLVM runtime
+        id: runtime
+        uses: actions/cache/restore@v4
+        with:
+          path: compiler/build/win_x64/llvm-runtime/libLLVM.dll
+          key: editor-llvm-win-x64-${{ steps.native.outputs.key }}-${{ hashFiles('compiler/CMakeLists.txt', 'compiler/cmake/**', 'compiler/pipelines/win_x64/**', 'extension/.github/workflows/language-services.yml') }}
+
+      - name: Build patched LLVM runtime
+        if: steps.runtime.outputs.cache-hit != 'true'
+        working-directory: compiler
+        run: |
+          cmake -S . -B build/win_x64/cmake -G "Visual Studio 17 2022" -A x64 -DXENON_PLATFORM=win_x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build/win_x64/cmake --config Release --target xenon-llvm-runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Save patched LLVM runtime
+        if: steps.runtime.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: compiler/build/win_x64/llvm-runtime/libLLVM.dll
+          key: ${{ steps.runtime.outputs.cache-primary-key }}
+
+      - name: Install locked extension dependencies
+        working-directory: extension
+        run: npm ci
+
+      - name: Validate extension and verify fresh evidence
+        run: |
+          $reports = 'extension/coverage/editor'
+          if (Test-Path -LiteralPath $reports) { throw 'Unexpected pre-existing editor reports' }
+          ./extension/engineering/check-editor.ps1 -Compiler ./compiler
+          $runs = @(Get-ChildItem -LiteralPath $reports -Directory)
+          if ($runs.Count -ne 1) { throw "Expected one fresh editor run; found $($runs.Count)" }
+          . ./extension/engineering/editor-evidence.ps1
+          $env:XENON_COMPILER_ROOT = (Resolve-Path ./compiler).Path
+          Assert-EditorEvidence $runs[0].FullName $env:XENON_COMPILER_ROOT
+
+      - name: Publish editor outcomes
+        if: always()
+        run: |
+          $runs = @(Get-ChildItem extension/coverage/editor -Directory -ErrorAction SilentlyContinue)
+          if ($runs.Count -ne 1) {
+            'Editor validation evidence unavailable.' >> $env:GITHUB_STEP_SUMMARY
+            return
+          }
+          $summary = Get-Content (Join-Path $runs[0].FullName 'summary.json') -Raw | ConvertFrom-Json
+          @('### VS Code integration', '', "Tested compiler $($summary.compiler)", '',
+            '| Check | Outcome |', '| --- | --- |') >> $env:GITHUB_STEP_SUMMARY
+          foreach ($gate in $summary.gates.PSObject.Properties) {
+            "| $($gate.Name) | $($gate.Value.state) |" >> $env:GITHUB_STEP_SUMMARY
+          }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: extension/coverage/editor/
+          if-no-files-found: error
+          retention-days: 14
 
   required:
     name: Required extension validation
