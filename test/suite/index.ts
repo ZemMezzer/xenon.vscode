@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import * as vscode from "vscode";
+import { recordSmokeScenario } from "./smokeReceipt";
 
 const EXTENSION_ID = "zem.xenon";
 const scenario = process.env.XENON_TEST_SCENARIO;
@@ -76,6 +77,7 @@ export async function run(): Promise<void> {
     default:
       throw new Error(`Unknown integration scenario '${scenario}'.`);
   }
+  await recordSmokeScenario(scenario);
 }
 
 async function testUsingDeclarations(extensionUri: vscode.Uri): Promise<void> {
