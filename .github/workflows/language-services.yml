@@ -11,9 +11,9 @@ permissions:
 jobs:
   editor:
     # Keep the reusable workflow and the compiler checkout on the same commit.
-    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@99fe1e9c25011fe03517f8869ed61d441d718ccc
+    uses: ZemMezzer/xenon/.github/workflows/language-services.yml@d981062d744684d137cbca45b8449940d7c115ed
     with:
-      compiler-ref: 99fe1e9c25011fe03517f8869ed61d441d718ccc
+      compiler-ref: d981062d744684d137cbca45b8449940d7c115ed
 
   required:
     name: Required extension validation
