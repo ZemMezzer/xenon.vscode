@@ -97,6 +97,7 @@ jobs:
         run: npm ci
 
       - name: Validate extension and verify fresh evidence
+        id: validate
         run: |
           $reports = 'extension/coverage/editor'
           if (Test-Path -LiteralPath $reports) { throw 'Unexpected pre-existing editor reports' }
@@ -122,8 +123,9 @@ jobs:
             "| $($gate.Name) | $($gate.Value.state) |" >> $env:GITHUB_STEP_SUMMARY
           }
 
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - name: Upload editor validation reports
+        uses: actions/upload-artifact@v4
+        if: ${{ always() && (steps.validate.outcome == 'success' || steps.validate.outcome == 'failure') }}
         with:
           name: editor-validation-${{ github.run_id }}-${{ github.run_attempt }}
           path: extension/coverage/editor/
