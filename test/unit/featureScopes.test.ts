@@ -11,17 +11,19 @@ test("lexical execution report identifies the grammar, input fixture and execute
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const fixture = "\ufeff" + JSON.stringify({ files: { "main.xe": "" }, steps: [
     { file: "main.xe" },
-    { file: "main.xe", text: "// 🌒\r\n/*@decl*/namespace Space;", lexical: [{ id: "declaration", at: "decl" }] },
+    { file: "main.xe", text: "// 🌒\r\n/*@decl*/namespace Space;" },
   ] });
   const output = join(dir, "scope.json");
   writeFileSync(join(dir, "probe.fixture.json"), fixture);
+  const overlay = join(dir, "textmate.json");
+  writeFileSync(overlay, JSON.stringify({ probe: [{ step: 1, file: "main.xe", checks: [{ id: "declaration", at: "decl" }] }] }));
   const runId = randomUUID();
   const inputHash = "b".repeat(64);
   const env = { ...process.env };
   delete env.XENON_FEATURE_RUN_ID;
   delete env.XENON_FEATURE_INPUT_HASH;
   function run(extra: NodeJS.ProcessEnv) {
-    return spawnSync(process.execPath, ["scripts/check-feature-scopes.mjs", dir, output],
+    return spawnSync(process.execPath, ["scripts/check-feature-scopes.mjs", dir, output, overlay],
       { env: { ...env, ...extra }, encoding: "utf8" });
   }
   const raw = run({});

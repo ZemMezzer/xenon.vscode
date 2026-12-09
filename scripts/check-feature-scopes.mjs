@@ -6,7 +6,7 @@ import { join } from "node:path";
 const require = createRequire(import.meta.url);
 const { loadWASM, OnigScanner, OnigString } = require("vscode-oniguruma");
 const { INITIAL, Registry, parseRawGrammar } = require("vscode-textmate");
-const [fixtures, output] = process.argv.slice(2);
+const [fixtures, output, overlayPath = new URL("../engineering/textmate-fixtures.json", import.meta.url)] = process.argv.slice(2);
 if (!fixtures || !output) throw new Error("Expected a fixture directory and result file.");
 const { XENON_FEATURE_RUN_ID: runId, XENON_FEATURE_INPUT_HASH: inputHash } = process.env;
 const executionReport = runId !== undefined || inputHash !== undefined;
@@ -23,6 +23,7 @@ const registry = new Registry({
   loadGrammar: async () => parseRawGrammar(grammarBytes.toString("utf8"), "xenon.json"),
 });
 const grammar = await registry.loadGrammar("source.xenon");
+const overlays = JSON.parse(readFileSync(overlayPath, "utf8"));
 const results = {};
 const fixtureHashes = Object.create(null);
 const queries = [];
@@ -34,7 +35,9 @@ for (const file of readdirSync(fixtures).filter(f => f.endsWith(".fixture.json")
   const files = { ...fixture.files };
   for (const [index, step] of fixture.steps.entries()) {
     if (step.text !== undefined) files[step.file] = step.text;
-    if (!step.lexical?.length) continue;
+    const overlay = (overlays[name] ?? []).find(row => row.step === index);
+    if (!overlay) continue;
+    if (overlay.file !== step.file) throw Error("TextMate fixture step changed: " + name + "#" + index);
     const anchors = new Map();
     let removed = 0;
     const source = files[step.file].replace(/\/\*@([\w.-]+)\*\//g, (match, id, offset) => {
@@ -43,7 +46,7 @@ for (const file of readdirSync(fixtures).filter(f => f.endsWith(".fixture.json")
       removed += match.length;
       return "";
     });
-    for (const check of step.lexical) {
+    for (const check of overlay.checks) {
       if (!anchors.has(check.at)) throw new Error(`Missing marker ${file}#${check.at}`);
       const before = source.slice(0, anchors.get(check.at)).split(/\r\n|\r|\n/);
       const character = before.at(-1).length;

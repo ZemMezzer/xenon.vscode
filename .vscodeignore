@@ -9,6 +9,8 @@ dist-test/**
 src/**
 test/**
 scripts/**
+engineering/**
+AGENTS.md
 node_modules/**
 *.vsix
 *.log
