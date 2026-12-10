@@ -4,6 +4,9 @@ const { rm } = require("node:fs/promises");
 const { dirname, join, resolve } = require("node:path");
 const { runTests } = require("@vscode/test-electron");
 
+// @vscode/test-electron launches Code through cmd.exe on Windows.
+const launchPath = path => process.platform === "win32" ? `"${path}"` : path;
+
 async function run(journal) {
   const run = JSON.parse(readFileSync(journal, "utf8"));
   const extension = resolve(__dirname, "../..");
@@ -19,7 +22,7 @@ async function run(journal) {
         extensionDevelopmentPath: extension, extensionTestsPath: join(__dirname, "suite.cjs"),
         extensionTestsEnv: { XENON_COVERAGE_JOURNAL: journal, XENON_COVERAGE_FIXTURE: scenario.name,
           XENON_COVERAGE_OUTPUT: output, XENON_TEST_SCENARIO: "feature-coverage" },
-        launchArgs: [scenario.directory, "--disable-extensions", "--disable-workspace-trust", "--user-data-dir", profile],
+        launchArgs: [launchPath(scenario.directory), "--disable-extensions", "--disable-workspace-trust", "--user-data-dir", launchPath(profile)],
       });
     } finally {
       // VS Code helpers on Windows can briefly hold files after the host exits.

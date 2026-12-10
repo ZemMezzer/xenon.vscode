@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -49,7 +49,8 @@ function main() {
     throw Error("Usage: node engineering/feature-coverage.mjs <compiler-checkout> <report.json> <run-uuid>");
   const execution = { id, scope: "editor", started: new Date().toISOString(), state: "NOT_RUN", layers: {} };
   writeRunReport(report, { run: execution, features: {} });
-  const temp = mkdtempSync(join(tmpdir(), "xenon-editor-coverage-"));
+  // Give the workspace, language server and editor assertions the same long path on Windows.
+  const temp = mkdtempSync(join(realpathSync.native(tmpdir()), "xenon-editor-coverage-"));
   try {
     const source = {};
     for (const name of readdirSync(fixtures).filter(name => name.endsWith(".fixture.json")).sort()) {
